@@ -1,6 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CoachController;
+use App\Http\Controllers\EducationController;
+use App\Http\Controllers\FinancialEntryController;
+use App\Http\Controllers\SavingsGoalController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'marketing.home')->name('home');
@@ -17,4 +25,34 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::view('/dashboard', 'workspace.dashboard')->middleware('auth')->name('dashboard');
+Route::middleware('auth')->group(function (): void {
+    Route::get('/dashboard', [WorkspaceController::class, 'index'])->name('dashboard');
+    Route::post('/entries', [FinancialEntryController::class, 'store'])->name('entries.store');
+    Route::delete('/entries/{entryId}', [FinancialEntryController::class, 'destroy'])->whereNumber('entryId')->name('entries.destroy');
+    Route::post('/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+    Route::post('/goals', [SavingsGoalController::class, 'store'])->name('goals.store');
+    Route::post('/goals/{goalId}/contributions', [SavingsGoalController::class, 'contribute'])->whereNumber('goalId')->name('goals.contribute');
+    Route::delete('/goals/{goalId}', [SavingsGoalController::class, 'destroy'])->whereNumber('goalId')->name('goals.destroy');
+    Route::get('/coach', [CoachController::class, 'index'])->name('coach.index');
+    Route::post('/coach/messages', [CoachController::class, 'store'])->middleware('throttle:20,1')->name('coach.messages.store');
+    Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::get('/learn', [EducationController::class, 'index'])->name('learning.index');
+    Route::get('/learn/{slug}', [EducationController::class, 'show'])->name('learning.show');
+});
+
+Route::middleware(['auth', 'can:manage-content'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/users', [AdminController::class, 'users'])->name('users.index');
+    Route::put('/users/{userId}/role', [AdminController::class, 'updateRole'])->whereNumber('userId')->name('users.role.update');
+    Route::get('/lessons', [EducationController::class, 'adminIndex'])->name('lessons.index');
+    Route::get('/lessons/create', [EducationController::class, 'create'])->name('lessons.create');
+    Route::post('/lessons', [EducationController::class, 'store'])->name('lessons.store');
+    Route::get('/lessons/{lesson}/edit', [EducationController::class, 'edit'])->name('lessons.edit');
+    Route::put('/lessons/{lesson}', [EducationController::class, 'update'])->name('lessons.update');
+    Route::delete('/lessons/{lesson}', [EducationController::class, 'destroy'])->name('lessons.destroy');
+});

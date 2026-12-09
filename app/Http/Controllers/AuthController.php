@@ -72,9 +72,9 @@ class AuthController extends Controller
     public function sendResetLink(Request $request): RedirectResponse
     {
         $request->validate(['email' => ['required', 'email']]);
-        $status = Password::sendResetLink($request->only('email'));
+        Password::sendResetLink($request->only('email'));
 
-        return back()->with('status', __($status));
+        return back()->with('status', 'If an account uses that email, a reset link will be sent.');
     }
 
     public function showResetPassword(Request $request, string $token): View
