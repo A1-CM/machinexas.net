@@ -21,6 +21,7 @@ class CoachController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate(['message' => ['required', 'string', 'max:1000']]);
+        $returnToDashboard = $request->input('return_to') === 'dashboard';
 
         DB::transaction(function () use ($request, $validated): void {
             $conversation = $request->user()->conversation()->firstOrCreate([]);
@@ -29,7 +30,9 @@ class CoachController extends Controller
             $request->user()->activities()->create(['event' => 'education_chat.message_sent']);
         });
 
-        return redirect()->route('coach.index')->withFragment('conversation');
+        return $returnToDashboard
+            ? redirect()->route('dashboard')->withFragment('coach')
+            : redirect()->route('coach.index')->withFragment('conversation');
     }
 
     private function educationalReply(string $question): string

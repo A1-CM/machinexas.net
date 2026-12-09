@@ -1,5 +1,73 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
+@theme {
+  --color-accent:#0D9488;
+  --color-success:#0D7A5F;
+  --color-warning:#B45309;
+  --color-light-primary:#005284;
+  --color-light-on-primary:#FFFFFF;
+  --color-light-primary-container:#0E6BA8;
+  --color-light-on-primary-container:#D5E8FF;
+  --color-light-secondary:#006A61;
+  --color-light-on-secondary:#FFFFFF;
+  --color-light-secondary-container:#86F2E4;
+  --color-light-on-secondary-container:#006F66;
+  --color-light-background:#F6FAFB;
+  --color-light-on-background:#181C1D;
+  --color-light-surface:#F6FAFB;
+  --color-light-surface-container-lowest:#FFFFFF;
+  --color-light-surface-container-low:#F0F4F5;
+  --color-light-surface-container:#EAEFF0;
+  --color-light-on-surface:#181C1D;
+  --color-light-on-surface-variant:#404750;
+  --color-light-outline-variant:#C0C7D1;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-headline:'Fraunces',Georgia,serif;
+  --font-title:'Plus Jakarta Sans',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-label:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --spacing-gutter-xs:4px;
+  --spacing-gutter-sm:8px;
+  --spacing-gutter-md:16px;
+  --spacing-gutter-lg:24px;
+  --spacing-gutter-xl:32px;
+  --spacing-section:64px;
+  --spacing-page-margin:24px;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+  --duration-state-change:120ms;
+  --duration-surface-enter:220ms;
+  --duration-surface-exit:150ms;
+  --text-display-lg:52px;
+  --text-display-lg--line-height:60px;
+  --text-display-lg--letter-spacing:-0.75px;
+  --text-display-lg--font-weight:600;
+  --text-headline-lg:36px;
+  --text-headline-lg--line-height:44px;
+  --text-headline-md:26px;
+  --text-headline-md--line-height:32px;
+  --text-title-lg:20px;
+  --text-title-lg--line-height:28px;
+  --text-title-md:16px;
+  --text-title-md--line-height:24px;
+  --text-body-lg:17px;
+  --text-body-lg--line-height:26px;
+  --text-body-md:15px;
+  --text-body-md--line-height:22px;
+  --text-body-sm:13px;
+  --text-body-sm--line-height:18px;
+  --text-label-lg:14px;
+  --text-label-lg--line-height:20px;
+  --text-label-sm:12px;
+  --text-label-sm--line-height:16px;
+  --text-mono-lg:24px;
+  --text-mono-lg--line-height:30px;
+  --text-mono-md:14px;
+  --text-mono-md--line-height:20px;
+}
 :root {
   font-family:'Plus Jakarta Sans',sans-serif;
   color:#181c1d;
@@ -606,11 +674,11 @@ button,a {
 .app-shell {
   min-height:100vh;
   display:grid;
-  grid-template-columns:230px 1fr;
+  grid-template-columns:240px 1fr;
   background:#f4f8f8
 }
 .app-sidebar {
-  background:#fff;
+  background:var(--color-surface-low);
   border-right:1px solid var(--line);
   padding:24px 16px;
   display:flex;
@@ -622,6 +690,9 @@ button,a {
   gap:5px
 }
 .app-nav a {
+  display:flex;
+  align-items:center;
+  gap:9px;
   padding:11px 12px;
   border-radius:5px;
   color:#57666a;
@@ -629,8 +700,43 @@ button,a {
   font-weight:600
 }
 .app-nav a:hover,.app-nav a.active {
-  background:#e8f3f4;
-  color:var(--blue)
+  background:var(--color-primary);
+  color:#fff
+}
+.app-nav .material-symbols-outlined {
+  width:18px;
+  font-size:18px
+}
+.account-identity {
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0
+}
+.account-avatar {
+  flex:none;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#86F2E4;
+  color:#006F66;
+  font-size:12px;
+  font-weight:700
+}
+.account-identity strong,.account-identity small {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.account-identity strong {font-size:12px}
+.account-identity small {font-size:10px;color:#566267}
+.app-content {
+  max-width:1280px
 }
 .app-main {
   min-width:0;
