@@ -53,13 +53,13 @@
             </h1>
 
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
-              machinexas.net turns everyday family questions into calm, concrete budget plans. Ask why groceries spiked, map out an emergency cushion, or learn how a Roth IRA works in two minutes flat.
+              Record income, expenses, budgets, and savings goals in one workspace. Explore short money lessons and ask the built-in guide general questions about everyday finances.
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <a href="{{ route('login') }}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
-                <span data-design-text-token="label-lg">Chat with your budget</span>
+                <span data-design-text-token="label-lg">Open your workspace</span>
               </a>
               <a href="#playground" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline px-gutter-sm py-2">
                 <span>Try a live prompt below</span>
@@ -77,11 +77,11 @@
             <!-- Overlapping Floating Chat Note (breaks the frame) -->
             <div class="relative -mt-12 lg:-ml-16 mr-4 bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-md max-w-sm flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Maya asked 2m ago</span>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">+$128/mo</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Example prompt</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">Illustrative</span>
               </div>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
-                &#34;How do we keep Saturday dinners and still trim $120 from groceries?&#34;
+                &#34;How can I review grocery spending against my monthly budget?&#34;
               </p>
             </div>
           </div>
@@ -104,11 +104,11 @@
           <div class="flex flex-wrap items-center gap-gutter-xl">
             <div class="flex flex-col">
               <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-primary tabular-nums">$1,420</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Avg. monthly buffer found</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Illustrative example only</span>
             </div>
             <div class="flex flex-col">
               <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-primary tabular-nums">2 min</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">To build a household plan</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Sample budget preview</span>
             </div>
           </div>
         </div>
@@ -136,10 +136,10 @@
               <span class="material-symbols-outlined text-[36px]" aria-hidden="true">forum</span>
             </div>
             <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg flex-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Conversational Setup</span>
-              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Talk through your paycheck instead of tagging 400 rows</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Manual Budgeting</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Record the numbers that matter to you</h3>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
-                Tell machinexas.net your take-home pay, rent, and weekly habits in ordinary sentences. It sketches your 50/30/20 baseline immediately and updates whenever a bill changes.
+                Add income and expenses by category, then compare the totals with monthly limits you set. Update your records as your plans change.
               </p>
             </div>
           </div>
@@ -151,9 +151,9 @@
             </div>
             <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg flex-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Two-Minute Lessons</span>
-              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Learn financial concepts using your own real numbers</h3>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Learn everyday financial concepts</h3>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
-                Never wonder what &#34;high-yield APY&#34; or &#34;debt avalanche&#34; means in theory. Ask inside your chat and see the exact dollar impact on your family&#39;s next 12 months.
+                Browse short lessons and ask the built-in guide about budgeting, saving, interest, and other common money topics. Replies are general education, not personalized advice.
               </p>
             </div>
           </div>
@@ -164,10 +164,10 @@
               <span class="material-symbols-outlined text-[36px]" aria-hidden="true">diversity_3</span>
             </div>
             <div class="flex flex-col gap-gutter-xs flex-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Shared Household Sync</span>
-              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">One calm place for partners to check before spending</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Savings Goals</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Keep a savings target in view</h3>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
-                Both partners can ask the AI coach where groceries or weekend dining stand—ending Sunday-night spreadsheet check-ins for good.
+                Set a target amount, record contributions, and review progress against the information you have entered.
               </p>
             </div>
           </div>
@@ -179,20 +179,20 @@
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col lg:flex-row items-center gap-12">
           <div class="lg:w-5/12 flex flex-col gap-gutter-md">
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
-              Test a real household question right here.
+              A sample learning-guide interaction
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Tap any prompt chip to see how machinexas.net answers with concrete trade-offs and zero jargon.
+              This illustrative example uses fictional amounts. The guide provides built-in educational explanations, not personalized financial advice.
             </p>
             <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
               <button type="button" onclick="setEditorialPrompt(&#39;groceries&#39;)" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
-                Trim $120 from groceries
+                Review a grocery budget
               </button>
               <button type="button" onclick="setEditorialPrompt(&#39;debt&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
-                Car loan vs. emergency fund
+                Understand a savings goal
               </button>
               <button type="button" onclick="setEditorialPrompt(&#39;trip&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
-                Afford a $2,400 August trip?
+                Learn a money term
               </button>
             </div>
           </div>
@@ -203,18 +203,18 @@
               <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
                   <span class="inline-block w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Live Household Thread</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Illustrative sample · Fictional amounts</span>
                 </div>
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">$5,400 / mo</span>
               </div>
 
               <div class="flex flex-col gap-gutter-md">
                 <div class="self-end bg-light-primary text-light-on-primary rounded-xl rounded-br-sm px-gutter-md py-3 max-w-md">
-                  <p id="ed-q" data-design-text-token="body-md" class="font-body text-body-md">How do we trim $120/mo from groceries without sacrificing weekend dinners?</p>
+                  <p id="ed-q" data-design-text-token="body-md" class="font-body text-body-md">How can I review grocery spending against my monthly budget?</p>
                 </div>
                 <div class="bg-light-surface-container-low rounded-xl rounded-tl-sm p-gutter-md flex flex-col gap-gutter-sm max-w-xl">
                   <p id="ed-a" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
-                    28% of your $620 grocery spend went to mid-week convenience runs. Batching two weeknight dinners and swapping three pantry staples saves ~$32/week ($128/mo) while keeping Saturday dinner untouched.
+                    This is an illustrative example, not a calculation from a connected budget. Review your own recorded categories and limits to plan a change that fits your household.
                   </p>
                   <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline self-start">Continue this thread in the AI Dashboard →</a>
                 </div>
@@ -224,83 +224,42 @@
         </div>
       </section>
 
-      <!-- Asymmetric Editorial Pricing (One Dominant Centerpiece + Hairline Flanking Columns) -->
+      <!-- Editorial pricing overview: proposed tiers are clearly marked as future plans. -->
       <section id="pricing" class="py-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-12">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="max-w-2xl flex flex-col gap-gutter-xs">
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Honest pricing, no hidden tiers.</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Start free forever, or unlock shared household coaching.</p>
-            </div>
-            <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant self-start">
-              <button id="ed-btn-m" type="button" onclick="setEdBilling(&#39;monthly&#39;)" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Monthly</button>
-              <button id="ed-btn-a" type="button" onclick="setEdBilling(&#39;annual&#39;)" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm">Annual (-20%)</button>
-            </div>
+          <div class="max-w-2xl flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">A clear path from learning to planning.</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">The project brief proposes a freemium model. Paid plans and prices have not been set.</p>
           </div>
-
-          <div class="flex flex-col lg:flex-row items-center gap-gutter-lg">
-            <!-- Left Flanking Column (Open Hairline) -->
+          <div class="flex flex-col lg:flex-row items-stretch gap-gutter-lg">
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-r border-light-outline-variant flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Starter</h3>
-              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$0 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">25 AI coach questions/mo, manual 50/30/20 builder, and core money lessons.</p>
-              <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Start free →</a>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Available now</h3>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface">Early access</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manual income and expense records, category budgets, savings goals, and general money lessons.</p>
+              <a href="{{ route('register') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Create an account →</a>
             </div>
-
-            <!-- Elevated Centerpiece (Cerulean Block) -->
             <div class="lg:w-4/12 w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Household Plus</h3>
-                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Most Popular</span>
-              </div>
-              <p id="ed-price-plus" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-primary tabular-nums">$12 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span></p>
-              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
-                <li>Unlimited AI budgeting &amp; Q&amp;A</li>
-                <li>2 shared household member seats</li>
-                <li>Weekly check-ins &amp; optional bank sync</li>
-              </ul>
-              <a href="{{ route('login') }}" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
-                Choose Household Plus
-              </a>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Expanded learning</h3>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-primary">Planned</p>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container"><li>More guided learning resources</li><li>Additional budgeting reports</li><li>Planning tools shaped by user feedback</li></ul>
+              <p class="font-body text-body-sm text-light-on-primary-container">Future scope; not currently available for purchase.</p>
             </div>
-
-            <!-- Right Flanking Column (Open Hairline) -->
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Family Coach</h3>
-              <p id="ed-price-fam" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$24 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Up to 5 family profiles, teen money lessons, debt-payoff plans, and CSV exports.</p>
-              <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Choose Family Coach →</a>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Shared household</h3>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface">Under consideration</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shared profiles and group learning are possible future directions; there is no shared workspace today.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Staggered Editorial Pull-Quotes (Testimonials without Boxed Cards) -->
+      <!-- Editorial product principles in the source design's staggered quote layout. -->
       <section id="stories" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
         <div class="max-w-[1100px] mx-auto px-page-margin flex flex-col gap-12">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Trusted by calmer households.</h2>
-            <div class="flex items-center -space-x-3">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTJc3a_Ux73X6109rsg1k3drernh4xXP0SwpICKVVgVOq8NiI9TST0iB3nU4GUZvjKUyEAFEPBpG0Uvup47ccZlOxanihJbDfKcSG3dl8tBX-60gXGG2AFYwvLozc9jgaVAwCU7oRhEW1j4TfijEGItTmeFjUhLDxyyGU_wFJZw_TqEy9ENiEeTK_lCiUxjhgdpXYYOZ_KvUS0KwxuIMSidIHjojgZvjGxRABhodyAcKZt6qzg" alt="Maya Chen" class="w-11 h-11 rounded-full object-cover ring-2 ring-light-surface">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZRWRMSrrtsrEY6c9RbpYq7siVHB_CzK7yLNRHGI_plnLMOOU84AYEpVmzxQVYXUSsUXwpIbSqZPlF3oTi46IQA9U6HNZi6G5lauoqYlx4lz1zcIcxClrdDy18FD7uahJ7OWUkrGreK2Fg0XE6cqVSDf7QMOHjfTH3Qd1ESn_DOZ-nSp0-WYJjtvnDIWsaWQBCx-OcXVxAgJWh1c5nqOwVZucsrT3lK-RIJZWH36d3xLs5YDmHnA" alt="David Morales" class="w-11 h-11 rounded-full object-cover ring-2 ring-light-surface">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtp6OmO-gdldZZVZYGIecynT-DyVzrlCU8TervzHw2PAM0ryEEM23a3NP1-e0ZV3sCehDVpLG6MfJ5YEq3_Gm14k581nnG_YMaxQxfO9-2t_2_MvzM_IBN5N7kLhJt62nEww9HKKDX8vC79CjqrTgSpBkxpDSWtB6WtzbSFZfjLhMlX9EqxT7KlFAxI95L2-cTyzH-dyESE1tpslJIdABZuKQjndIDYvVIPS-zHkrcllnSw6iHZw" alt="Priya Nair" class="w-11 h-11 rounded-full object-cover ring-2 ring-light-surface">
-            </div>
-          </div>
-
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Designed for calmer money check-ins.</h2>
           <div class="flex flex-col gap-10">
-            <blockquote class="md:w-9/12 flex flex-col gap-gutter-sm border-l-2 border-light-primary pl-gutter-lg">
-              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">
-                &#34;We used to argue every Sunday night over spreadsheets. Now we ask machinexas.net what is left in groceries, and we saved $3,200 in four months.&#34;
-              </p>
-              <footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maya Chen — Pediatric Nurse, Portland</footer>
-            </blockquote>
-
-            <blockquote class="md:w-9/12 md:ml-auto flex flex-col gap-gutter-sm border-l-2 border-light-secondary pl-gutter-lg">
-              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">
-                &#34;The two-minute lessons feel like talking to a patient friend. I finally understand how high-yield savings and compound interest work for us.&#34;
-              </p>
-              <footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">David Morales — High School Teacher, Austin</footer>
-            </blockquote>
+            <blockquote class="md:w-9/12 flex flex-col gap-gutter-sm border-l-2 border-light-primary pl-gutter-lg"><p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">“Keep the numbers you enter, the totals the app calculates, and your next steps easy to review.”</p><footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Personal budgeting · Based on your records</footer></blockquote>
+            <blockquote class="md:w-9/12 md:ml-auto flex flex-col gap-gutter-sm border-l-2 border-light-secondary pl-gutter-lg"><p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">“Learn the basics in plain language, at your own pace, with a guide that is clear about its limits.”</p><footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financial education · General information</footer></blockquote>
           </div>
         </div>
       </section>
@@ -314,48 +273,48 @@
               Answers before you start.
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Plainspoken details on privacy, bank linking, and how machinexas.net teaches while you budget.
+              Plainspoken answers about manual records, account access, and educational guidance.
             </p>
           </div>
 
           <div class="lg:w-8/12 w-full divide-y divide-light-outline-variant border-y border-light-outline-variant">
             <details class="group py-gutter-lg" open>
               <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Do I have to connect my bank account to use machinexas.net?</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Do I need to connect a bank account?</span>
                 <span class="material-symbols-outlined text-[20px] text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
-                No. You can start by typing your paycheck and main bills in plain English—or upload a CSV. Read-only bank sync is completely optional on Household Plus and Family Coach plans.
+                No. The current app uses records that you add yourself. Bank connections and CSV imports are not included.
               </p>
             </details>
 
             <details class="group py-gutter-lg">
               <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Is my household financial data used to train public AI models?</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Can other users see my financial records?</span>
                 <span class="material-symbols-outlined text-[20px] text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
-                Never. Your conversations and budget figures stay encrypted inside your private household workspace and are never sold or used to train external AI models.
+                Financial records are scoped to the signed-in account. The app does not connect to external AI services; chat replies come from built-in educational guidance.
               </p>
             </details>
 
             <details class="group py-gutter-lg">
               <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Can my partner and I share one budget from different phones?</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Can multiple people share one budget?</span>
                 <span class="material-symbols-outlined text-[20px] text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
-                Yes. Household Plus includes two seats on one shared workspace, so both partners see live grocery, dining, and savings totals in real time.
+                Not yet. The current workspace is for one account. Shared household profiles are a possible future feature.
               </p>
             </details>
 
             <details class="group py-gutter-lg">
               <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Is machinexas.net a licensed financial advisor?</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Does Machinexas provide financial advice?</span>
                 <span class="material-symbols-outlined text-[20px] text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
-                No. machinexas.net provides financial education, plain-language explanations, and household budgeting tools—not personalized tax, legal, or licensed investment advice.
+                No. It offers general financial education and budgeting tools, not individualized tax, legal, investment, or other regulated financial advice.
               </p>
             </details>
           </div>
@@ -370,33 +329,16 @@
               Say hello to the machinexas.net team.
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Questions about setting up a shared household budget, educator discounts, or privacy? Send us a note—we reply within one business day.
+              Questions or feedback? Email the Machinexas team. This early version does not yet have a contact form.
             </p>
             <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary pt-gutter-sm">hello@machinexas.net</p>
           </div>
 
-          <form onsubmit="handleEdContact(event)" class="lg:w-7/12 w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-            <div class="flex flex-col md:flex-row gap-gutter-md">
-              <label class="flex-1 flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Full name</span>
-                <input type="text" required placeholder="Elena Rostova" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-              <label class="flex-1 flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email</span>
-                <input type="email" required placeholder="elena@household.net" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              </label>
-            </div>
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Message</span>
-              <textarea rows="3" required placeholder="How can we help your household?" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
-            </label>
-            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
-              <span id="ed-contact-status" data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary hidden">Message sent—we&#39;ll reply shortly.</span>
-              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="ml-auto inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-                <span data-design-text-token="label-lg">Send message</span>
-              </button>
-            </div>
-          </form>
+          <div class="lg:w-7/12 w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">CONTACT</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tell us what would make budgeting clearer for you.</p>
+            <a href="mailto:hello@machinexas.net" class="self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Email hello@machinexas.net</a>
+          </div>
         </div>
       </section>
     </main>
@@ -405,7 +347,7 @@
     <footer class="border-t border-light-outline-variant py-gutter-xl bg-light-surface-container-low">
       <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
         <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">machinexas.net</span>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Educational financial coaching only—not licensed investment advice.</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">General financial education and budgeting tools; not individualized financial advice.</p>
         <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline">Open AI Dashboard →</a>
       </div>
     </footer>
@@ -416,38 +358,15 @@
       var q = document.getElementById('ed-q');
       var a = document.getElementById('ed-a');
       if (key === 'groceries') {
-        q.textContent = 'How do we trim $120/mo from groceries without sacrificing weekend dinners?';
-        a.textContent = '28% of your $620 grocery spend went to mid-week convenience runs. Batching two weeknight dinners and swapping three pantry staples saves ~$32/week ($128/mo) while keeping Saturday dinner untouched.';
+        q.textContent = 'How can I review grocery spending against my monthly budget?';
+        a.textContent = 'This is an illustrative example, not a calculation from a connected budget. Review your own recorded categories and limits to plan a change that fits your household.';
       } else if (key === 'debt') {
-        q.textContent = 'Should we pay extra on our car loan or finish our emergency fund?';
-        a.textContent = 'Your emergency fund is at 78% ($7,800 of $10,000) and your car loan APR is 4.9%. Putting your extra $250/mo into savings finishes your 3-month cushion in 9 months, then you can knock 11 months off the car loan.';
+        q.textContent = 'How can I track progress on a savings goal?';
+        a.textContent = 'Choose a target amount, record contributions as you make them, and compare the saved amount with the target. The workspace calculates progress from the records you enter.';
       } else if (key === 'trip') {
-        q.textContent = 'Can we afford a $2,400 family trip in August?';
-        a.textContent = 'Yes—setting aside $300/mo from your $1,420.50 safe-to-spend buffer covers the entire $2,400 trip in cash by August without touching your emergency cushion.';
+        q.textContent = 'What does compound interest mean?';
+        a.textContent = 'Compound interest is interest calculated on an amount that includes previously earned or charged interest. The terms and results depend on the specific account or agreement.';
       }
-    }
-
-    function setEdBilling(mode) {
-      var m = document.getElementById('ed-btn-m');
-      var a = document.getElementById('ed-btn-a');
-      var p = document.getElementById('ed-price-plus');
-      var f = document.getElementById('ed-price-fam');
-      if (mode === 'annual') {
-        a.className = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
-        m.className = 'px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm';
-        p.innerHTML = '$10 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span>';
-        f.innerHTML = '$19 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span>';
-      } else {
-        m.className = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
-        a.className = 'px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm';
-        p.innerHTML = '$12 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span>';
-        f.innerHTML = '$24 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span>';
-      }
-    }
-
-    function handleEdContact(e) {
-      e.preventDefault();
-      document.getElementById('ed-contact-status').classList.remove('hidden');
     }
   </script>
 @endsection
