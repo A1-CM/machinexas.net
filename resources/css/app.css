@@ -6,16 +6,32 @@
   background:#f6fafb;
   font-synthesis:none;
   text-rendering:optimizeLegibility;
-  --ink:#181c1d;
-  --muted:#566267;
-  --blue:#005284;
-  --teal:#006a61;
-  --mist:#f6fafb;
-  --line:#d6dfe1;
-  --panel:#fff;
-  --soft:#eef4f4;
+  --color-primary:#005284;
+  --color-secondary:#006A61;
+  --color-accent:#0D9488;
+  --color-success:#0D7A5F;
+  --color-warning:#B45309;
+  --color-background:#F6FAFB;
+  --color-on-background:#181C1D;
+  --color-surface:#F6FAFB;
+  --color-surface-card:#FFFFFF;
+  --color-surface-low:#F0F4F5;
+  --color-surface-container:#EAEFF0;
+  --color-outline:#C0C7D1;
+  --ink:var(--color-on-background);
+  --muted:#404750;
+  --blue:var(--color-primary);
+  --teal:var(--color-secondary);
+  --mist:var(--color-background);
+  --line:var(--color-outline);
+  --panel:var(--color-surface-card);
+  --soft:var(--color-surface-low);
   --serif:'Fraunces',Georgia,serif;
-  --mono:'IBM Plex Mono',monospace
+  --sans:'Plus Jakarta Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-numeric:'IBM Plex Mono',monospace;
 }
 * {
   box-sizing:border-box
