@@ -14,7 +14,7 @@ class AccountAccessTest extends TestCase
     public function test_public_landing_page_and_sign_in_page_render(): void
     {
         $this->get(route('home'))->assertOk()->assertSee('Money clarity,')->assertSee('Pricing');
-        $this->get(route('login'))->assertOk()->assertSee('Sign in to your workspace');
+        $this->get(route('login'))->assertOk()->assertSee('Welcome back');
     }
 
     public function test_registration_creates_a_private_account_and_opens_the_workspace(): void
