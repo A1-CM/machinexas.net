@@ -15,7 +15,6 @@
         <a class="hover:text-light-primary" href="{{ route('home') }}#contact">Contact</a>
         <a class="hover:text-light-primary" href="{{ route('privacy') }}">Privacy</a>
         <a class="hover:text-light-primary" href="{{ route('terms') }}">Terms</a>
-        <button class="text-left hover:text-light-primary" type="button" data-cookie-settings>Cookie settings</button>
       </nav>
       <div class="social-area">
         <h2 class="font-label text-label-sm text-light-on-surface">Follow Machinexas</h2>

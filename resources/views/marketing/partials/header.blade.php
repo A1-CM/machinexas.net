@@ -10,7 +10,6 @@
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </button>
     <nav class="marketing-nav" data-marketing-nav aria-label="Primary navigation">
-      <a href="{{ route('product') }}">Product</a>
       <a href="{{ route('about') }}">About</a>
       <a href="{{ route('home') }}#story-features">Approach</a>
       <a href="{{ route('home') }}#pricing">Pricing</a>

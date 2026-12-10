@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { FaFacebookF, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import { SiMedium } from 'react-icons/si';
@@ -23,42 +23,9 @@ function SocialLinks() {
     );
 }
 
-function SupportBubble() {
-    const [isOpen, setIsOpen] = useState(false);
-
-    return (
-        <div className="support-widget">
-            {isOpen && (
-                <section className="support-panel" aria-labelledby="support-title">
-                    <div className="support-panel-heading">
-                        <div>
-                            <p className="support-kicker">Machinexas support</p>
-                            <h2 id="support-title">How can we help?</h2>
-                        </div>
-                        <button type="button" className="support-close" onClick={() => setIsOpen(false)} aria-label="Close support panel">×</button>
-                    </div>
-                    <p>Send our team a note and we’ll follow up by email. You can also browse the product overview or common questions.</p>
-                    <a className="support-email" href="mailto:hello@machinexas.net">Email hello@machinexas.net</a>
-                    <a className="support-secondary" href="/#contact">Open contact form</a>
-                    <a className="support-secondary" href="/#faq">Read common questions</a>
-                </section>
-            )}
-            <button type="button" className="support-launcher" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-label={isOpen ? 'Close support' : 'Open customer support'}>
-                <span className="support-launcher-dot" aria-hidden="true"></span>
-                <span>{isOpen ? 'Close' : 'Need help?'}</span>
-            </button>
-        </div>
-    );
-}
-
 const socialRoot = document.getElementById('site-social-icons');
 if (socialRoot) {
     createRoot(socialRoot).render(<SocialLinks />);
-}
-
-const supportRoot = document.getElementById('site-support-widget');
-if (supportRoot) {
-    createRoot(supportRoot).render(<SupportBubble />);
 }
 
 const menuToggle = document.querySelector('[data-marketing-menu-toggle]');

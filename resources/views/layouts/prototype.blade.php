@@ -159,7 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="@yield('body-class', 'bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden')">
 @yield('content')
-<div id="site-support-widget"></div>
+@include('components.site-support-widget')
 @include('components.cookie-consent-banner')
 </body>
 </html>
