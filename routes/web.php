@@ -16,6 +16,16 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'marketing.home')->name('home');
 Route::get('/contact', [ContactSubmissionController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactSubmissionController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+Route::get('/checkout/test/{plan}/{interval}', [CheckoutController::class, 'showTestCheckout'])
+    ->whereIn('plan', ['plus', 'family'])
+    ->whereIn('interval', ['month', 'year'])
+    ->middleware('auth')
+    ->name('checkout.test');
+Route::post('/checkout/test/{plan}/{interval}/complete', [CheckoutController::class, 'completeTestCheckout'])
+    ->whereIn('plan', ['plus', 'family'])
+    ->whereIn('interval', ['month', 'year'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('checkout.test.complete');
 Route::get('/checkout/confirmation/{subscriptionId}', [CheckoutController::class, 'confirmation'])
     ->whereNumber('subscriptionId')
     ->middleware('auth')
