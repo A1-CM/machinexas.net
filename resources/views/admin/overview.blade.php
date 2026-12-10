@@ -12,6 +12,6 @@
 <div class="feature-grid" style="margin-top:16px">
     <article class="feature-card"><span class="feature-icon" aria-hidden="true">◎</span><h3>Account access</h3><p>Review registered accounts and grant or remove content administrator access. The last administrator cannot remove their own access.</p><p><a class="text-link" href="{{ route('admin.users.index') }}">Manage accounts →</a></p></article>
     <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><h3>Learning content</h3><p>Create, edit, publish, and archive general financial education lessons.</p><p><a class="text-link" href="{{ route('admin.lessons.index') }}">Manage lessons →</a></p></article>
-    <article class="feature-card"><span class="feature-icon" aria-hidden="true">↗</span><h3>Product boundaries</h3><p>Bank connections, payment processing, and external AI providers are not enabled. Financial summaries use only user-entered records.</p></article>
+    <article class="feature-card"><h3>Product boundaries</h3><p>Bank connections, payment processing, and external AI providers are not enabled. Financial summaries use only user-entered records.</p></article>
 </div>
 @endsection

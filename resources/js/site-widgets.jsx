@@ -39,8 +39,8 @@ function SupportBubble() {
                     </div>
                     <p>Send our team a note and we’ll follow up by email. You can also browse the product overview or common questions.</p>
                     <a className="support-email" href="mailto:hello@machinexas.net">Email hello@machinexas.net</a>
-                    <a className="support-secondary" href="/#contact">Open contact form <span aria-hidden="true">↗</span></a>
-                    <a className="support-secondary" href="/#faq">Read common questions <span aria-hidden="true">↗</span></a>
+                    <a className="support-secondary" href="/#contact">Open contact form</a>
+                    <a className="support-secondary" href="/#faq">Read common questions</a>
                 </section>
             )}
             <button type="button" className="support-launcher" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-label={isOpen ? 'Close support' : 'Open customer support'}>

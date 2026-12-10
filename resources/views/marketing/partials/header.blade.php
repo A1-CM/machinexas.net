@@ -18,7 +18,7 @@
     </nav>
     <div class="marketing-nav-actions">
       <a class="marketing-sign-in" href="{{ route('login') }}">Sign in</a>
-      <a class="marketing-nav-cta" href="{{ route('product') }}">Explore product <span aria-hidden="true">↗</span></a>
+      <a class="marketing-nav-cta" href="{{ route('product') }}">Explore product</a>
     </div>
   </div>
 </header>
