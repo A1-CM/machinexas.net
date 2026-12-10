@@ -6,34 +6,7 @@
 @section('content')
 <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Floating Editorial Header -->
-    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
-        <a href="#top" class="flex items-center gap-gutter-sm text-light-on-surface">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
-          </span>
-          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">machinexas.net</span>
-        </a>
-
-        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="#story-features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Approach</a>
-          <a href="#playground" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Try AI Coach</a>
-          <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Pricing</a>
-          <a href="#stories" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Stories</a>
-          <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-sm">
-          <a href="{{ route('login') }}" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
-            <span data-design-text-token="label-lg">Open AI App</span>
-          </a>
-          <a href="{{ route('register') }}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
-            <span data-design-text-token="label-lg">Start free</span>
-          </a>
-        </div>
-      </div>
-    </header>
+    @include('marketing.partials.header')
 
     <main id="top" class="flex-1">
 
@@ -43,12 +16,7 @@
 
           <!-- Left: Sweeping Editorial Typography -->
           <div class="lg:w-7/12 flex flex-col items-start gap-gutter-lg relative z-10">
-            <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-              <span class="inline-block w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Financial Education &amp; Household Budgeting</span>
-            </div>
-
-            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
               Money clarity, <em class="italic text-light-primary font-display">spoken</em> like a neighbor—not a spreadsheet.
             </h1>
 
@@ -57,13 +25,11 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="{{ route('login') }}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
-                <span data-design-text-token="label-lg">Open your workspace</span>
+              <a href="{{ route('product') }}" class="hero-cta inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Explore Machinexas Compass</span>
               </a>
-              <a href="#playground" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline px-gutter-sm py-2">
-                <span>Try a live prompt below</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south_east</span>
+              <a href="{{ route('product') }}#journey" class="hero-cta inline-flex items-center justify-center px-gutter-lg py-2.5 rounded border border-light-primary bg-light-surface-container-lowest font-label text-label-lg text-light-primary">
+                <span>See the product journey</span>
               </a>
             </div>
           </div>
@@ -71,7 +37,7 @@
           <!-- Right: Custom Gouache Illustration + Overlapping Floating Callouts -->
           <div class="lg:w-5/12 relative flex flex-col items-end">
             <div class="w-full rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi-vaIi7g2hM7zRLDxiWX9_3rCqpqmTq7KHLHS0zpBeDDoYq6BDs5Mi7L4p-aI8bpA2pmH5iNfeRo2EDfAtLnYLMvuAHp9VvBZbe61C1vhcFVkg8-5KLVNzOsbgoZCXNhQmrOH1GJGJynyyY-7d5WGkBkiaS-oIWlSZT3GRx6iHqpWVfTBvd39M7IB-p11LCxRE-o32pGkC723CZt4ocrlUCYU5m0934xfqwFA2IL66vuxFR2Oe0HxURM1YaJhpdgL" alt="Editorial illustration of a calm household desk with flowing cerulean and teal ribbons" class="w-full h-80 object-cover">
+              <img src="{{ asset('images/household-budgeting.png') }}" alt="A household planning a budget together at a sunlit table" class="w-full h-80 object-cover">
             </div>
 
             <!-- Overlapping Floating Chat Note (breaks the frame) -->
@@ -147,7 +113,7 @@
           <!-- Staggered Row 2: Indented Right with Custom Spot Illustration -->
           <div class="flex flex-col md:flex-row-reverse items-start md:items-center gap-gutter-xl md:pl-20">
             <div class="w-full md:w-64 shrink-0 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqCmVQkzmqZtkA3sXaddzPunt2wmr__DkQstQCAuteehnqiRjfvhZ-WU39Ou-1UOhWnaYPU9vSdLfuvUKFim4w3F9lfGbRBKbEJJHT2SCO-tGTfzGh23jKBFFEWpmqvOQp_AFmzPE4BPSEMjCu0oop7zJTnLbqukLsF5DibCXHA-hINh_cuGWzh_8f-hloM0yB9hJJaP4ad9l2HBYJ9FntlfKoUWoT_PQgji-SS8MFKSVd0OlsBTYoI28sH33l" alt="Editorial illustration of stacked river stones and botanical leaves" class="w-full h-44 object-cover">
+              <img src="{{ asset('images/household-budgeting.png') }}" alt="A household calmly reviewing its spending plan together" class="w-full h-44 object-cover">
             </div>
             <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg flex-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Two-Minute Lessons</span>
@@ -170,6 +136,21 @@
                 Set a target amount, record contributions, and review progress against the information you have entered.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="mx-auto flex max-w-[1100px] flex-col items-center gap-10 px-page-margin lg:flex-row">
+          <figure class="w-full overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest lg:w-7/12">
+            <img src="{{ asset('images/team-collaboration.png') }}" alt="Illustrative image of colleagues discussing a project together" class="h-72 w-full object-cover md:h-96">
+            <figcaption class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Illustrative image — not a staff portrait.</figcaption>
+          </figure>
+          <div class="flex flex-col gap-gutter-md lg:w-5/12">
+            <span class="font-label text-label-sm text-light-secondary">Built around clarity</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">A more human way to make a money plan.</h2>
+            <p class="font-body text-body-md leading-7 text-light-on-surface-variant">Machinexas brings the everyday pieces together: records you control, budgets you set, goals you can revisit, and plain-language learning when a term feels unfamiliar.</p>
+            <a href="{{ route('about') }}" class="self-start font-label text-label-lg text-light-primary hover:underline">Meet Machinexas <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -375,19 +356,7 @@
       </section>
     </main>
 
-    <!-- Minimal Footer -->
-    <footer class="border-t border-light-outline-variant py-gutter-xl bg-light-surface-container-low">
-      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
-        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">machinexas.net</span>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">General financial education and budgeting tools; not individualized financial advice.</p>
-        <nav class="flex flex-wrap gap-gutter-md font-label text-label-sm text-light-primary" aria-label="Legal and privacy">
-          <a href="{{ route('privacy') }}" class="hover:underline">Privacy</a>
-          <a href="{{ route('terms') }}" class="hover:underline">Terms</a>
-          <button type="button" data-cookie-settings class="hover:underline">Cookie settings</button>
-          <a href="{{ route('login') }}" class="hover:underline">Open AI Dashboard →</a>
-        </nav>
-      </div>
-    </footer>
+    @include('marketing.partials.footer')
   </div>
 
 <script>
