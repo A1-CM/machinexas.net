@@ -26,7 +26,7 @@
 
     <section class="mt-8 space-y-3"><h2 class="font-title text-title-lg">AI coach and your account</h2>
       <p class="font-body text-body-md text-light-on-surface-variant">The AI coach may use Groq to generate a response when configured. Your question and up to eight recent chat messages may be sent to that provider. The coach does not automatically inspect your saved budget or records. Responses can be incomplete, inaccurate, or unsuitable, so check important information independently. Do not submit passwords, bank credentials, full card or account numbers, or government identifiers.</p>
-      <p class="font-body text-body-md text-light-on-surface-variant">Keep your sign-in details private and provide accurate account information. You are responsible for activity under your account. Tell us promptly if you believe your account has been accessed without permission. You may not misuse the service, interfere with its operation, attempt unauthorized access, or use it unlawfully.</p>
+      <p class="font-body text-body-md text-light-on-surface-variant">Keep your sign-in details private and provide accurate account information. You are responsible for activity under your account. Tell us promptly if you believe your account has been accessed without permission. You may request account closure by emailing hello@machinexas.net; our Privacy Notice explains how to make a deletion request. You may not misuse the service, interfere with its operation, attempt unauthorized access, or use it unlawfully.</p>
     </section>
 
     <section class="mt-8 space-y-3"><h2 class="font-title text-title-lg">Plans and test checkout</h2>
