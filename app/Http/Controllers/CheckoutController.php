@@ -12,7 +12,6 @@ class CheckoutController extends Controller
 {
     public function showTestCheckout(Request $request, string $plan, string $interval): View
     {
-        $this->ensureTestCheckoutIsAvailable();
         $planDetails = $this->planDetails($plan, $interval);
         $user = $request->user();
         abort_unless($user instanceof User, 403);
@@ -26,7 +25,6 @@ class CheckoutController extends Controller
 
     public function completeTestCheckout(Request $request, string $plan, string $interval): RedirectResponse
     {
-        $this->ensureTestCheckoutIsAvailable();
         $this->planDetails($plan, $interval);
         $user = $request->user();
         abort_unless($user instanceof User, 403);
