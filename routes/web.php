@@ -8,6 +8,7 @@ use App\Http\Controllers\CoachController;
 use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\EducationController;
 use App\Http\Controllers\FinancialEntryController;
+use App\Http\Controllers\PublicChatbotController;
 use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorkspaceController;
@@ -20,6 +21,9 @@ Route::view('/privacy', 'legal.privacy')->name('privacy');
 Route::view('/terms', 'legal.terms')->name('terms');
 Route::get('/contact', [ContactSubmissionController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactSubmissionController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+Route::post('/chatbot/messages', [PublicChatbotController::class, 'store'])
+    ->middleware('throttle:12,1')
+    ->name('chatbot.messages.store');
 Route::get('/checkout/test/{plan}/{interval}', [CheckoutController::class, 'showTestCheckout'])
     ->whereIn('plan', ['plus', 'family'])
     ->whereIn('interval', ['month', 'year'])

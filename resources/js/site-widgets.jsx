@@ -28,6 +28,88 @@ if (socialRoot) {
     createRoot(socialRoot).render(<SocialLinks />);
 }
 
+const publicChatForm = document.querySelector('[data-public-chat-form]');
+const publicChatTranscript = document.querySelector('[data-public-chat-transcript]');
+const publicChatInput = document.querySelector('[data-public-chat-input]');
+const publicChatError = document.querySelector('[data-public-chat-error]');
+const publicChatHistory = [];
+
+publicChatForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const message = publicChatInput?.value.trim();
+    if (!message || !publicChatTranscript || !publicChatInput) {
+        return;
+    }
+
+    const sendButton = publicChatForm.querySelector('button[type="submit"]');
+    const csrfToken = publicChatForm.querySelector('input[name="_token"]')?.value;
+    const userMessage = document.createElement('p');
+    userMessage.className = 'public-chat-message user';
+    userMessage.textContent = message;
+    publicChatTranscript.append(userMessage);
+    publicChatInput.value = '';
+    publicChatInput.disabled = true;
+    if (sendButton) {
+        sendButton.disabled = true;
+        sendButton.textContent = '…';
+    }
+    if (publicChatError) {
+        publicChatError.hidden = true;
+        publicChatError.textContent = '';
+    }
+
+    const waitingMessage = document.createElement('p');
+    waitingMessage.className = 'public-chat-message assistant is-typing';
+    waitingMessage.textContent = 'Thinking…';
+    publicChatTranscript.append(waitingMessage);
+    publicChatTranscript.scrollTop = publicChatTranscript.scrollHeight;
+
+    try {
+        const response = await fetch(publicChatForm.action, {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken ?? '',
+            },
+            body: JSON.stringify({
+                message,
+                history: publicChatHistory.slice(-8),
+            }),
+        });
+        const result = await response.json();
+        waitingMessage.remove();
+
+        if (!response.ok || typeof result.reply !== 'string') {
+            throw new Error(result.message ?? 'The chatbot could not reply. Please try again.');
+        }
+
+        const assistantMessage = document.createElement('p');
+        assistantMessage.className = 'public-chat-message assistant';
+        assistantMessage.textContent = result.reply;
+        publicChatTranscript.append(assistantMessage);
+        publicChatHistory.push(
+            { role: 'user', content: message },
+            { role: 'assistant', content: result.reply },
+        );
+        publicChatTranscript.scrollTop = publicChatTranscript.scrollHeight;
+    } catch (error) {
+        waitingMessage.remove();
+        if (publicChatError) {
+            publicChatError.textContent = error instanceof Error ? error.message : 'The chatbot could not reply. Please try again.';
+            publicChatError.hidden = false;
+        }
+    } finally {
+        publicChatInput.disabled = false;
+        publicChatInput.focus();
+        if (sendButton) {
+            sendButton.disabled = false;
+            sendButton.textContent = 'Send';
+        }
+    }
+});
+
 const menuToggle = document.querySelector('[data-marketing-menu-toggle]');
 const marketingNav = document.querySelector('[data-marketing-nav]');
 menuToggle?.addEventListener('click', () => {
