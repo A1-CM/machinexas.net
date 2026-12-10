@@ -224,7 +224,7 @@
         </div>
       </section>
 
-      <!-- Pricing preview with monthly and annual Stripe test checkout. -->
+      <!-- Pricing preview with a first-party plan request flow. -->
       <section id="pricing" class="py-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-12">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
@@ -250,17 +250,23 @@
               <p id="plus-price" data-monthly-price="$12" data-yearly-price="$10" class="font-mono text-mono-lg text-light-on-primary tabular-nums">$12 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span></p>
               <p id="plus-billing-note" class="font-body text-body-sm text-light-on-primary-container">Billed monthly</p>
               <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container"><li>More guided learning resources</li><li>Additional budgeting reports</li></ul>
-              <a data-plan-checkout="plus" href="{{ route('checkout.start', ['plan' => 'plus', 'interval' => 'month']) }}" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Choose Household Plus</a>
+              <form data-plan-checkout="plus" method="POST" action="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'year']) }}" class="mt-gutter-sm">
+                @csrf
+                <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Choose Household Plus</button>
+              </form>
             </div>
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col gap-gutter-md">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Family Coach</h3>
               <p id="family-price" data-monthly-price="$24" data-yearly-price="$19" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$24 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
               <p id="family-billing-note" class="font-body text-body-sm text-light-on-surface-variant">Billed monthly</p>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expanded learning, planning and reporting tools for families.</p>
-              <a data-plan-checkout="family" href="{{ route('checkout.start', ['plan' => 'family', 'interval' => 'month']) }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Choose Family Coach →</a>
+              <form data-plan-checkout="family" method="POST" action="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'year']) }}" class="pt-gutter-sm">
+                @csrf
+                <button type="submit" class="font-label text-label-lg text-light-primary hover:underline">Choose Family Coach →</button>
+              </form>
             </div>
           </div>
-          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Checkout is currently in Stripe test mode and cannot charge a real card. These are pricing previews; paid plan features are not enabled yet. Card details are entered on Stripe’s secure checkout page.</p>
+          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Choose a plan to save your selection to your account. No payment is processed, and paid plan features are not enabled yet.</p>
         </div>
       </section>
 
@@ -382,7 +388,7 @@
         note.textContent = isYearly
           ? 'Billed annually: ' + (plan === 'plus' ? '$120' : '$228') + ' per year'
           : 'Billed monthly';
-        checkout.href = checkout.href.replace(/\/(month|year)$/, '/' + interval);
+        checkout.action = isYearly ? checkout.dataset.yearlyUrl : checkout.dataset.monthlyUrl;
       });
     }
 
