@@ -34,7 +34,16 @@ class AuthController extends Controller
             ]);
         }
 
-        $googleUser = Socialite::driver('google')->user();
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google sign-in could not be completed. Please try again or use your email and password.',
+            ]);
+        }
+
         $googleEmail = $googleUser->getEmail();
 
         if (! is_string($googleEmail) || $googleEmail === '' || ! ($googleUser->user['verified_email'] ?? false)) {

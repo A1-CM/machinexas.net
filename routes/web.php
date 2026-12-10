@@ -3,15 +3,30 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CoachController;
+use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\EducationController;
 use App\Http\Controllers\FinancialEntryController;
 use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorkspaceController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'marketing.home')->name('home');
+Route::get('/contact', [ContactSubmissionController::class, 'show'])->name('contact');
+Route::post('/contact', [ContactSubmissionController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+Route::post('/stripe/webhook', [CheckoutController::class, 'webhook'])
+    ->withoutMiddleware([ValidateCsrfToken::class])
+    ->name('stripe.webhook');
+Route::get('/checkout/success', [CheckoutController::class, 'success'])->middleware('auth')->name('checkout.success');
+Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->middleware('auth')->name('checkout.cancel');
+Route::get('/checkout/{plan}/{interval}', [CheckoutController::class, 'start'])
+    ->whereIn('plan', ['plus', 'family'])
+    ->whereIn('interval', ['month', 'year'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('checkout.start');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');

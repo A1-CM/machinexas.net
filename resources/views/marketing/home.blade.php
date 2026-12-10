@@ -224,32 +224,43 @@
         </div>
       </section>
 
-      <!-- Editorial pricing overview: proposed tiers are clearly marked as future plans. -->
+      <!-- Pricing preview with monthly and annual Stripe test checkout. -->
       <section id="pricing" class="py-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-12">
-          <div class="max-w-2xl flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">A clear path from learning to planning.</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">The project brief proposes a freemium model. Paid plans and prices have not been set.</p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="max-w-2xl flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Honest pricing, no hidden tiers.</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Start free. Compare monthly and annual billing for expanded learning plans.</p>
+            </div>
+            <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant self-start" role="group" aria-label="Billing interval">
+              <button id="billing-monthly" type="button" aria-pressed="true" onclick="setBillingInterval('month')" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Monthly</button>
+              <button id="billing-yearly" type="button" aria-pressed="false" onclick="setBillingInterval('year')" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm">Annual</button>
+            </div>
           </div>
+          @if ($errors->has('checkout'))<p role="alert" class="font-body text-body-sm text-light-error">{{ $errors->first('checkout') }}</p>@endif
           <div class="flex flex-col lg:flex-row items-stretch gap-gutter-lg">
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-r border-light-outline-variant flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Available now</h3>
-              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface">Early access</p>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Starter</h3>
+              <p class="font-mono text-mono-lg text-light-on-surface tabular-nums">$0 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manual income and expense records, category budgets, savings goals, and general money lessons.</p>
-              <a href="{{ route('register') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Create an account →</a>
+              <a href="{{ route('register') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Start free →</a>
             </div>
             <div class="lg:w-4/12 w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Expanded learning</h3>
-              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-primary">Planned</p>
-              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container"><li>More guided learning resources</li><li>Additional budgeting reports</li><li>Planning tools shaped by user feedback</li></ul>
-              <p class="font-body text-body-sm text-light-on-primary-container">Future scope; not currently available for purchase.</p>
+              <div class="flex items-center justify-between gap-gutter-sm"><h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Household Plus</h3><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Popular</span></div>
+              <p id="plus-price" data-monthly-price="$12" data-yearly-price="$10" class="font-mono text-mono-lg text-light-on-primary tabular-nums">$12 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span></p>
+              <p id="plus-billing-note" class="font-body text-body-sm text-light-on-primary-container">Billed monthly</p>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container"><li>More guided learning resources</li><li>Additional budgeting reports</li></ul>
+              <a data-plan-checkout="plus" href="{{ route('checkout.start', ['plan' => 'plus', 'interval' => 'month']) }}" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Choose Household Plus</a>
             </div>
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Shared household</h3>
-              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface">Under consideration</p>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shared profiles and group learning are possible future directions; there is no shared workspace today.</p>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Family Coach</h3>
+              <p id="family-price" data-monthly-price="$24" data-yearly-price="$19" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$24 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
+              <p id="family-billing-note" class="font-body text-body-sm text-light-on-surface-variant">Billed monthly</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expanded learning, planning and reporting tools for families.</p>
+              <a data-plan-checkout="family" href="{{ route('checkout.start', ['plan' => 'family', 'interval' => 'month']) }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Choose Family Coach →</a>
             </div>
           </div>
+          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Checkout is currently in Stripe test mode and cannot charge a real card. These are pricing previews; paid plan features are not enabled yet. Card details are entered on Stripe’s secure checkout page.</p>
         </div>
       </section>
 
@@ -329,16 +340,12 @@
               Say hello to the machinexas.net team.
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Questions or feedback? Email the Machinexas team. This early version does not yet have a contact form.
+              Questions or feedback? Send the Machinexas team a note using the secure form.
             </p>
             <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary pt-gutter-sm">hello@machinexas.net</p>
           </div>
 
-          <div class="lg:w-7/12 w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">CONTACT</span>
-            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tell us what would make budgeting clearer for you.</p>
-            <a href="mailto:hello@machinexas.net" class="self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Email hello@machinexas.net</a>
-          </div>
+          <div class="lg:w-7/12"><div class="max-w-2xl">@include('marketing.contact-form')</div></div>
         </div>
       </section>
     </main>
@@ -354,6 +361,31 @@
   </div>
 
 <script>
+    function setBillingInterval(interval) {
+      const isYearly = interval === 'year';
+      const monthlyButton = document.getElementById('billing-monthly');
+      const yearlyButton = document.getElementById('billing-yearly');
+      const activeClasses = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+      const inactiveClasses = 'px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm';
+      monthlyButton.className = isYearly ? inactiveClasses : activeClasses;
+      yearlyButton.className = isYearly ? activeClasses : inactiveClasses;
+      monthlyButton.setAttribute('aria-pressed', String(!isYearly));
+      yearlyButton.setAttribute('aria-pressed', String(isYearly));
+
+      ['plus', 'family'].forEach(function (plan) {
+        const price = document.getElementById(plan + '-price');
+        const note = document.getElementById(plan + '-billing-note');
+        const checkout = document.querySelector('[data-plan-checkout="' + plan + '"]');
+        const amount = isYearly ? price.dataset.yearlyPrice : price.dataset.monthlyPrice;
+        price.innerHTML = amount + ' <span class="font-body text-body-sm">/ month</span>';
+        price.querySelector('span').classList.add(plan === 'plus' ? 'text-light-on-primary-container' : 'text-light-on-surface-variant');
+        note.textContent = isYearly
+          ? 'Billed annually: ' + (plan === 'plus' ? '$120' : '$228') + ' per year'
+          : 'Billed monthly';
+        checkout.href = checkout.href.replace(/\/(month|year)$/, '/' + interval);
+      });
+    }
+
     function setEditorialPrompt(key) {
       var q = document.getElementById('ed-q');
       var a = document.getElementById('ed-a');
