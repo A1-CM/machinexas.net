@@ -154,10 +154,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
   </style>
+  @vite('resources/js/site-widgets.jsx')
 
 </head>
 <body class="@yield('body-class', 'bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden')">
 @yield('content')
+<div id="site-support-widget"></div>
 @include('components.cookie-consent-banner')
 </body>
 </html>
