@@ -46,5 +46,6 @@
             <p class="disclaimer">Machinexas provides general financial education and budgeting tools. It is not a bank, financial adviser, or investment service. Summaries use information you enter and are not a guarantee of financial outcomes.</p>
         </div>
     </footer>
+    @include('components.cookie-consent-banner')
 </body>
 </html>

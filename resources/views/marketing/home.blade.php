@@ -53,7 +53,7 @@
             </h1>
 
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
-              Record income, expenses, budgets, and savings goals in one workspace. Explore short money lessons and ask the built-in guide general questions about everyday finances.
+              Record income, expenses, budgets, and savings goals in one workspace. Explore short money lessons and ask the AI coach general questions about everyday finances.
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -153,7 +153,7 @@
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Two-Minute Lessons</span>
               <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Learn everyday financial concepts</h3>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
-                Browse short lessons and ask the built-in guide about budgeting, saving, interest, and other common money topics. Replies are general education, not personalized advice.
+                Browse short lessons and ask the AI coach about budgeting, saving, interest, and other common money topics. Replies are general education, not personalized advice.
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@
               A sample learning-guide interaction
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              This illustrative example uses fictional amounts. The guide provides built-in educational explanations, not personalized financial advice.
+              This illustrative example uses fictional amounts. The guide provides general educational explanations, not personalized financial advice.
             </p>
             <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
               <button type="button" onclick="setEditorialPrompt(&#39;groceries&#39;)" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
@@ -317,7 +317,7 @@
                 <span class="material-symbols-outlined text-[20px] text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
-                Financial records are scoped to the signed-in account. The app does not connect to external AI services; chat replies come from built-in educational guidance.
+                Financial records are scoped to the signed-in account. They are not sent to the AI coach. When Groq is configured, your question and recent chat context are sent to Groq; otherwise, built-in educational responses are used.
               </p>
             </details>
 
@@ -354,7 +354,20 @@
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
               Questions or feedback? Send the Machinexas team a note using the secure form.
             </p>
-            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary pt-gutter-sm">hello@machinexas.net</p>
+            <a data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary pt-gutter-sm" href="mailto:hello@machinexas.net">hello@machinexas.net</a>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Founded September 8, 2024 by Juliana Perera.</p>
+            <div class="grid gap-gutter-md pt-gutter-md">
+              <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface">Sri Lanka</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Machinexas Innovations (Pvt) Ltd<br>Cemetery Road, Ettukala,<br>Negombo 11500, Sri Lanka</p>
+                <a class="font-label text-label-sm text-light-primary hover:underline" href="tel:+94127191202">+94 12 719 1202</a>
+              </article>
+              <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface">United States</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Machinexas Innovations Inc.<br>600 Congress Avenue,<br>Austin, TX 78701, USA</p>
+                <a class="font-label text-label-sm text-light-primary hover:underline" href="tel:+15123470102">+1 512-347-0102</a>
+              </article>
+            </div>
           </div>
 
           <div class="lg:w-7/12"><div class="max-w-2xl">@include('marketing.contact-form')</div></div>
@@ -367,7 +380,12 @@
       <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
         <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">machinexas.net</span>
         <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">General financial education and budgeting tools; not individualized financial advice.</p>
-        <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline">Open AI Dashboard →</a>
+        <nav class="flex flex-wrap gap-gutter-md font-label text-label-sm text-light-primary" aria-label="Legal and privacy">
+          <a href="{{ route('privacy') }}" class="hover:underline">Privacy</a>
+          <a href="{{ route('terms') }}" class="hover:underline">Terms</a>
+          <button type="button" data-cookie-settings class="hover:underline">Cookie settings</button>
+          <a href="{{ route('login') }}" class="hover:underline">Open AI Dashboard →</a>
+        </nav>
       </div>
     </footer>
   </div>

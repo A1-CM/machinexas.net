@@ -39,5 +39,6 @@
         <div class="app-content">@yield('content')</div>
     </main>
 </div>
+@include('components.cookie-consent-banner')
 </body>
 </html>

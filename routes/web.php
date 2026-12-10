@@ -14,6 +14,8 @@ use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'marketing.home')->name('home');
+Route::view('/privacy', 'legal.privacy')->name('privacy');
+Route::view('/terms', 'legal.terms')->name('terms');
 Route::get('/contact', [ContactSubmissionController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactSubmissionController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 Route::get('/checkout/test/{plan}/{interval}', [CheckoutController::class, 'showTestCheckout'])
