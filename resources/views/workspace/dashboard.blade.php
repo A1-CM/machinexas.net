@@ -7,7 +7,7 @@
 <div class="grid grid-cols-1 xl:grid-cols-12 border border-light-outline-variant bg-light-surface-container-lowest rounded-lg overflow-hidden min-h-[680px]">
     <section id="coach" class="xl:col-span-7 flex flex-col border-b xl:border-b-0 xl:border-r border-light-outline-variant">
         <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
-            <div><h2 class="font-title text-title-lg m-0">Household AI Coach</h2><p class="font-body text-body-sm text-light-on-surface-variant m-0">General financial education, based on built-in guidance</p></div>
+            <div><h2 class="font-title text-title-lg m-0">Household AI Coach</h2><p class="font-body text-body-sm text-light-on-surface-variant m-0">General financial education for everyday money questions</p></div>
             <a class="button secondary small" href="{{ route('coach.index') }}">Open learning chat</a>
         </header>
         <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 overflow-y-auto" aria-live="polite">
@@ -17,7 +17,7 @@
                 </article>
             @empty
                 <div class="self-start max-w-2xl bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">
-                    <p class="font-body text-body-md m-0">Hi {{ $user->name }}. Ask about budgeting, saving, income, expenses, or common money terms. Replies use built-in educational guidance, not individualized financial advice.</p>
+                    <p class="font-body text-body-md m-0">Hi {{ $user->name }}. Ask about budgeting, saving, income, expenses, or common money terms. Your question and recent chat context may be sent to Groq when AI is configured. Replies are general education, not individualized financial advice.</p>
                 </div>
             @endforelse
         </div>
@@ -136,7 +136,7 @@
     </section>
     <section class="panel">
         <div class="panel-header"><h2>Learning chat</h2><a class="text-link" href="{{ route('coach.index') }}">Open chat →</a></div>
-        <p style="font-size:12px;line-height:1.7;color:#566267">Explore built-in explanations about budgets, spending, savings, and common money terms. Replies are general education, not personalized financial advice.</p>
+        <p style="font-size:12px;line-height:1.7;color:#566267">Explore explanations about budgets, spending, savings, and common money terms. Questions and recent chat context may be sent to Groq when AI is configured. Replies are general education, not personalized financial advice.</p>
         <a class="button secondary small" href="{{ route('coach.index') }}">Ask a question</a>
     </section>
 </div>

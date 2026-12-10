@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Conversation;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 
 class CoachController extends Controller
@@ -22,17 +25,69 @@ class CoachController extends Controller
     {
         $validated = $request->validate(['message' => ['required', 'string', 'max:1000']]);
         $returnToDashboard = $request->input('return_to') === 'dashboard';
+        $conversation = $request->user()->conversation()->firstOrCreate([]);
+        $reply = $this->groqReply($conversation, $validated['message']) ?? $this->educationalReply($validated['message']);
 
-        DB::transaction(function () use ($request, $validated): void {
-            $conversation = $request->user()->conversation()->firstOrCreate([]);
+        DB::transaction(function () use ($request, $conversation, $validated, $reply): void {
             $conversation->messages()->create(['role' => 'user', 'content' => $validated['message']]);
-            $conversation->messages()->create(['role' => 'assistant', 'content' => $this->educationalReply($validated['message'])]);
+            $conversation->messages()->create(['role' => 'assistant', 'content' => $reply]);
             $request->user()->activities()->create(['event' => 'education_chat.message_sent']);
         });
 
         return $returnToDashboard
             ? redirect()->route('dashboard')->withFragment('coach')
             : redirect()->route('coach.index')->withFragment('conversation');
+    }
+
+    private function groqReply(Conversation $conversation, string $question): ?string
+    {
+        $apiKey = config('services.groq.api_key');
+
+        if (! is_string($apiKey) || $apiKey === '') {
+            return null;
+        }
+
+        $messages = [[
+            'role' => 'system',
+            'content' => 'You are the Machinexas financial education coach. Give clear, general explanations about budgeting, saving, income, expenses, and common money concepts. This is education, not individualized financial, investment, tax, credit, or legal advice. Do not recommend specific financial products or promise outcomes. Do not claim to access the user’s stored budget or transactions. Never ask for passwords, bank credentials, full account numbers, payment card numbers, or government identifiers. If a question needs personal professional advice, say so and suggest a qualified local professional. Keep replies concise and practical.',
+        ]];
+
+        $history = $conversation->messages()->latest()->limit(8)->get()->reverse();
+
+        foreach ($history as $message) {
+            if (in_array($message->role, ['user', 'assistant'], true)) {
+                $messages[] = ['role' => $message->role, 'content' => $message->content];
+            }
+        }
+
+        $messages[] = ['role' => 'user', 'content' => $question];
+
+        try {
+            $response = Http::withToken($apiKey)
+                ->acceptJson()
+                ->connectTimeout(5)
+                ->timeout(20)
+                ->post(rtrim((string) config('services.groq.base_url'), '/').'/chat/completions', [
+                    'model' => config('services.groq.model'),
+                    'messages' => $messages,
+                    'max_completion_tokens' => 512,
+                    'temperature' => 0.4,
+                ]);
+        } catch (ConnectionException $exception) {
+            logger()->warning('Groq chatbot request could not connect.', ['exception' => $exception::class]);
+
+            return null;
+        }
+
+        if (! $response->successful()) {
+            logger()->warning('Groq chatbot returned an unsuccessful response.', ['status' => $response->status()]);
+
+            return null;
+        }
+
+        $reply = $response->json('choices.0.message.content');
+
+        return is_string($reply) && trim($reply) !== '' ? trim($reply) : null;
     }
 
     private function educationalReply(string $question): string
@@ -46,7 +101,7 @@ class CoachController extends Controller
             str_contains($question, 'expense') || str_contains($question, 'spend') => 'Try grouping expenses into categories that make sense for your household. Comparing recorded totals over the same period can help you notice patterns, but the records are only as complete as the information you add.',
             str_contains($question, 'income') => 'Income is money received during a period. For a useful budget, decide whether you are recording gross or take-home amounts and use the same approach consistently.',
             str_contains($question, 'debt') => 'Debt is money owed under an agreement. Review the balance, payment dates, interest terms, and fees in the original account documents. For advice about your circumstances, speak with a qualified local professional.',
-            default => 'I can share general explanations about budgeting, income, expenses, saving goals, and common money terms. Try asking about one of those topics. I use a small set of built-in educational responses and do not provide individualized financial advice.',
+            default => 'I can share general explanations about budgeting, income, expenses, saving goals, and common money terms. Try asking about one of those topics. These responses are general education and not individualized financial advice.',
         };
     }
 }
