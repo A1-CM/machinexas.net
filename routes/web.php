@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'marketing.home')->name('home');
 
 Route::middleware('guest')->group(function (): void {
+    Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
     Route::get('/register', [AuthController::class, 'showRegistration'])->name('register');
