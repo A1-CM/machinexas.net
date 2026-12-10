@@ -71,6 +71,8 @@ class CoachController extends Controller
                     'model' => config('services.groq.model'),
                     'messages' => $messages,
                     'max_completion_tokens' => 512,
+                    'reasoning_format' => 'hidden',
+                    'reasoning_effort' => 'low',
                     'temperature' => 0.4,
                 ]);
         } catch (ConnectionException $exception) {
