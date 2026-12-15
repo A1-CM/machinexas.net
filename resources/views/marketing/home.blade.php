@@ -160,47 +160,27 @@
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col lg:flex-row items-center gap-12">
           <div class="lg:w-5/12 flex flex-col gap-gutter-md">
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
-              A sample learning-guide interaction
+              Ask the Machinexas AI guide
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              This illustrative example uses fictional amounts. The guide provides general educational explanations, not personalized financial advice.
+              Start a conversation about Machinexas or ask a general money question. The guide cannot see your account or personal records.
             </p>
-            <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
-              <button type="button" onclick="setEditorialPrompt(&#39;groceries&#39;)" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm" role="group" aria-label="Suggested questions">
+              <button type="button" data-chat-suggestion="How can I review grocery spending against a monthly budget?" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
                 Review a grocery budget
               </button>
-              <button type="button" onclick="setEditorialPrompt(&#39;debt&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
-                Understand a savings goal
+              <button type="button" data-chat-suggestion="How do I track progress toward a savings goal?" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                Track a savings goal
               </button>
-              <button type="button" onclick="setEditorialPrompt(&#39;trip&#39;)" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
-                Learn a money term
+              <button type="button" data-chat-suggestion="What does compound interest mean?" class="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                Explain a money term
               </button>
             </div>
           </div>
 
-          <!-- Offset Zine-Style Conversational Stage -->
+          <!-- Public chatbot conversation -->
           <div class="lg:w-7/12 w-full relative">
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
-              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="inline-block w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Illustrative sample · Fictional amounts</span>
-                </div>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">$5,400 / mo</span>
-              </div>
-
-              <div class="flex flex-col gap-gutter-md">
-                <div class="self-end bg-light-primary text-light-on-primary rounded-xl rounded-br-sm px-gutter-md py-3 max-w-md">
-                  <p id="ed-q" data-design-text-token="body-md" class="font-body text-body-md">How can I review grocery spending against my monthly budget?</p>
-                </div>
-                <div class="bg-light-surface-container-low rounded-xl rounded-tl-sm p-gutter-md flex flex-col gap-gutter-sm max-w-xl">
-                  <p id="ed-a" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
-                    This is an illustrative example, not a calculation from a connected budget. Review your own recorded categories and limits to plan a change that fits your household.
-                  </p>
-                  <a href="{{ route('login') }}" class="font-label text-label-lg text-light-primary hover:underline self-start">Continue this thread in the AI Dashboard →</a>
-                </div>
-              </div>
-            </div>
+            @include('components.public-chatbot')
           </div>
         </div>
       </section>
@@ -380,19 +360,5 @@
       });
     }
 
-    function setEditorialPrompt(key) {
-      var q = document.getElementById('ed-q');
-      var a = document.getElementById('ed-a');
-      if (key === 'groceries') {
-        q.textContent = 'How can I review grocery spending against my monthly budget?';
-        a.textContent = 'This is an illustrative example, not a calculation from a connected budget. Review your own recorded categories and limits to plan a change that fits your household.';
-      } else if (key === 'debt') {
-        q.textContent = 'How can I track progress on a savings goal?';
-        a.textContent = 'Choose a target amount, record contributions as you make them, and compare the saved amount with the target. The workspace calculates progress from the records you enter.';
-      } else if (key === 'trip') {
-        q.textContent = 'What does compound interest mean?';
-        a.textContent = 'Compound interest is interest calculated on an amount that includes previously earned or charged interest. The terms and results depend on the specific account or agreement.';
-      }
-    }
   </script>
 @endsection

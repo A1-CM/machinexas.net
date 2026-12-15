@@ -12,6 +12,7 @@
     <nav class="marketing-nav" data-marketing-nav aria-label="Primary navigation">
       <a href="{{ route('about') }}">About</a>
       <a href="{{ route('home') }}#story-features">Approach</a>
+      <a href="{{ route('home') }}#playground">AI Guide</a>
       <a href="{{ route('home') }}#pricing">Pricing</a>
       <a href="{{ route('home') }}#contact">Contact</a>
     </nav>

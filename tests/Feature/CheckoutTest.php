@@ -20,7 +20,12 @@ class CheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('Stripe', false)
             ->assertSee('test-mode keys only', false)
+            ->assertSee('AI Guide', false)
+            ->assertSee('Start a conversation', false)
+            ->assertSee('data-public-chat-form', false)
+            ->assertSee('data-chat-suggestion', false)
             ->assertSee('Choose Household Plus', false)
+            ->assertDontSee('Chat with Machinexas', false)
             ->assertDontSee('Open test checkout', false)
             ->assertDontSee('Cookie settings', false)
             ->assertDontSee('data-cookie-settings', false);

@@ -34,6 +34,17 @@ const publicChatInput = document.querySelector('[data-public-chat-input]');
 const publicChatError = document.querySelector('[data-public-chat-error]');
 const publicChatHistory = [];
 
+document.querySelectorAll('[data-chat-suggestion]').forEach((suggestion) => {
+    suggestion.addEventListener('click', () => {
+        if (!publicChatInput || !publicChatForm) {
+            return;
+        }
+
+        publicChatInput.value = suggestion.dataset.chatSuggestion ?? '';
+        publicChatForm.requestSubmit();
+    });
+});
+
 publicChatForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
 
