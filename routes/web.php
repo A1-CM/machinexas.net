@@ -11,7 +11,9 @@ use App\Http\Controllers\FinancialEntryController;
 use App\Http\Controllers\PublicChatbotController;
 use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\WorkspaceController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'marketing.home')->name('home');
@@ -24,20 +26,18 @@ Route::post('/contact', [ContactSubmissionController::class, 'store'])->middlewa
 Route::post('/chatbot/messages', [PublicChatbotController::class, 'store'])
     ->middleware('throttle:12,1')
     ->name('chatbot.messages.store');
-Route::get('/checkout/test/{plan}/{interval}', [CheckoutController::class, 'showTestCheckout'])
-    ->whereIn('plan', ['plus', 'family'])
-    ->whereIn('interval', ['month', 'year'])
-    ->middleware('auth')
-    ->name('checkout.test');
-Route::post('/checkout/test/{plan}/{interval}/complete', [CheckoutController::class, 'completeTestCheckout'])
-    ->whereIn('plan', ['plus', 'family'])
-    ->whereIn('interval', ['month', 'year'])
-    ->middleware(['auth', 'throttle:5,1'])
-    ->name('checkout.test.complete');
+Route::post('/stripe/webhook', StripeWebhookController::class)
+    ->middleware('throttle:120,1')
+    ->withoutMiddleware([ValidateCsrfToken::class])
+    ->name('stripe.webhook');
 Route::get('/checkout/confirmation/{subscriptionId}', [CheckoutController::class, 'confirmation'])
     ->whereNumber('subscriptionId')
     ->middleware('auth')
     ->name('checkout.confirmation');
+Route::get('/checkout/{subscriptionId}/cancel', [CheckoutController::class, 'cancel'])
+    ->whereNumber('subscriptionId')
+    ->middleware('auth')
+    ->name('checkout.cancel');
 Route::post('/checkout/{plan}/{interval}', [CheckoutController::class, 'store'])
     ->whereIn('plan', ['plus', 'family'])
     ->whereIn('interval', ['month', 'year'])

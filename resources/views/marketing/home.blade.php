@@ -219,6 +219,7 @@
             </div>
           </div>
           @if ($errors->has('checkout'))<p role="alert" class="font-body text-body-sm text-light-error">{{ $errors->first('checkout') }}</p>@endif
+          @if (session('checkout_cancelled'))<p role="status" class="font-body text-body-sm text-light-on-surface-variant">{{ session('checkout_cancelled') }}</p>@endif
           <div class="flex flex-col lg:flex-row items-stretch gap-gutter-lg">
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-r border-light-outline-variant flex flex-col gap-gutter-md">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Starter</h3>
@@ -235,9 +236,6 @@
                 @csrf
                 <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Choose Household Plus</button>
               </form>
-              @if (in_array(config('app.env'), ['local', 'testing'], true))
-                <a data-plan-test-checkout="plus" href="{{ route('checkout.test', ['plan' => 'plus', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.test', ['plan' => 'plus', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.test', ['plan' => 'plus', 'interval' => 'year']) }}" class="font-label text-label-sm text-light-on-primary-container hover:underline">Open test checkout</a>
-              @endif
             </div>
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col gap-gutter-md">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Family Coach</h3>
@@ -248,12 +246,9 @@
                 @csrf
                 <button type="submit" class="font-label text-label-lg text-light-primary hover:underline">Choose Family Coach →</button>
               </form>
-              @if (in_array(config('app.env'), ['local', 'testing'], true))
-                <a data-plan-test-checkout="family" href="{{ route('checkout.test', ['plan' => 'family', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.test', ['plan' => 'family', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.test', ['plan' => 'family', 'interval' => 'year']) }}" class="font-label text-label-sm text-light-primary hover:underline">Open test checkout</a>
-              @endif
             </div>
           </div>
-          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Choose a plan to save your selection to your account. No payment is processed, and paid plan features are not enabled yet.</p>
+          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Checkout is hosted by Stripe and this installation accepts test-mode keys only. Stripe test payments do not move real money. Card details are entered on Stripe and are not stored by Machinexas.</p>
         </div>
       </section>
 
@@ -375,7 +370,6 @@
         const price = document.getElementById(plan + '-price');
         const note = document.getElementById(plan + '-billing-note');
         const checkout = document.querySelector('[data-plan-checkout="' + plan + '"]');
-        const testCheckout = document.querySelector('[data-plan-test-checkout="' + plan + '"]');
         const amount = isYearly ? price.dataset.yearlyPrice : price.dataset.monthlyPrice;
         price.innerHTML = amount + ' <span class="font-body text-body-sm">/ month</span>';
         price.querySelector('span').classList.add(plan === 'plus' ? 'text-light-on-primary-container' : 'text-light-on-surface-variant');
@@ -383,9 +377,6 @@
           ? 'Billed annually: ' + (plan === 'plus' ? '$120' : '$228') + ' per year'
           : 'Billed monthly';
         checkout.action = isYearly ? checkout.dataset.yearlyUrl : checkout.dataset.monthlyUrl;
-        if (testCheckout) {
-          testCheckout.href = isYearly ? testCheckout.dataset.yearlyUrl : testCheckout.dataset.monthlyUrl;
-        }
       });
     }
 

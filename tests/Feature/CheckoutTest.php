@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as ClientRequest;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -12,107 +14,98 @@ class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_landing_page_discloses_the_local_plan_selection_flow_and_offers_annual_pricing(): void
+    public function test_landing_page_uses_stripe_checkout_and_does_not_show_cookie_settings_pill(): void
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Annual', false)
-            ->assertSee('$10', false)
-            ->assertSee('$19', false)
-            ->assertSee('No payment is processed', false)
-            ->assertSee('Open test checkout', false)
-            ->assertDontSee('Stripe', false);
-    }
+            ->assertSee('Stripe', false)
+            ->assertSee('test-mode keys only', false)
+            ->assertSee('Choose Household Plus', false)
+            ->assertDontSee('Open test checkout', false)
+            ->assertDontSee('Cookie settings', false)
+            ->assertDontSee('data-cookie-settings', false);
 
-    public function test_test_checkout_validates_card_format_without_persisting_card_data_or_granting_access(): void
-    {
-        $user = User::factory()->create();
-        $expiry = now()->addYear()->format('Y-m');
-
-        $this->actingAs($user)
-            ->get(route('checkout.test', ['plan' => 'plus', 'interval' => 'year']))
+        $this->get(route('privacy'))
             ->assertOk()
-            ->assertViewIs('billing.checkout-simulator')
-            ->assertSee('never sent to a payment gateway')
-            ->assertSee('name="card_number"', false);
-
-        $this->post(route('checkout.test.complete', ['plan' => 'plus', 'interval' => 'year']), [
-            'cardholder_name' => 'Test User',
-            'card_number' => '4242 4242 4242 4242',
-            'expiry' => $expiry,
-            'security_code' => '123',
-        ])->assertRedirect();
-
-        $selection = Subscription::query()->firstOrFail();
-        $this->assertSame('test_completed', $selection->status);
-        $this->assertArrayNotHasKey('card_number', $selection->getAttributes());
-        $this->assertArrayNotHasKey('security_code', $selection->getAttributes());
-        $this->assertFalse(Schema::hasColumn('subscriptions', 'card_number'));
-
-        $this->get(route('checkout.confirmation', ['subscriptionId' => $selection->id]))
-            ->assertOk()
-            ->assertSee('Test checkout completed')
-            ->assertSee('No payment was processed')
-            ->assertSee('plan access did not change');
+            ->assertDontSee('Cookie settings control', false);
     }
 
-    public function test_test_checkout_rejects_invalid_luhn_numbers_without_flashing_card_data(): void
+    public function test_authenticated_user_is_redirected_to_stripe_test_checkout_without_sending_card_details(): void
     {
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->from(route('checkout.test', ['plan' => 'family', 'interval' => 'month']))
-            ->post(route('checkout.test.complete', ['plan' => 'family', 'interval' => 'month']), [
-                'cardholder_name' => 'Test User',
-                'card_number' => '4242 4242 4242 4241',
-                'expiry' => now()->addYear()->format('Y-m'),
-                'security_code' => '123',
-            ])
-            ->assertRedirect(route('checkout.test', ['plan' => 'family', 'interval' => 'month']))
-            ->assertSessionHasErrors('card_number')
-            ->assertSessionMissing('_old_input');
-
-        $this->assertDatabaseCount('subscriptions', 0);
-    }
-
-    public function test_test_checkout_is_unavailable_outside_local_and_testing_environments(): void
-    {
-        $user = User::factory()->create();
-        config(['app.env' => 'production']);
-
-        $this->actingAs($user)
-            ->get(route('checkout.test', ['plan' => 'plus', 'interval' => 'month']))
-            ->assertNotFound();
-
-        $this->get(route('home'))
-            ->assertOk()
-            ->assertDontSee('Open test checkout');
-
-        $this->assertDatabaseCount('subscriptions', 0);
-    }
-
-    public function test_authenticated_user_can_save_a_plan_selection_without_processing_a_payment(): void
-    {
+        config(['services.stripe.secret_key' => 'sk_test_checkout_key']);
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions' => Http::response([
+                'id' => 'cs_test_checkout_123',
+                'url' => 'https://checkout.stripe.com/c/pay/cs_test_checkout_123',
+            ], 200),
+        ]);
         $user = User::factory()->create();
 
         $this->actingAs($user)
             ->post(route('checkout.store', ['plan' => 'plus', 'interval' => 'year']))
-            ->assertRedirect();
+            ->assertRedirect('https://checkout.stripe.com/c/pay/cs_test_checkout_123');
 
         $selection = Subscription::query()->firstOrFail();
-
         $this->assertSame($user->id, $selection->user_id);
         $this->assertSame('plus', $selection->plan_key);
         $this->assertSame('yearly', $selection->billing_interval);
-        $this->assertSame('pending_setup', $selection->status);
+        $this->assertSame('pending_payment', $selection->status);
+        $this->assertSame('cs_test_checkout_123', $selection->stripe_checkout_session_id);
+        $this->assertFalse(Schema::hasColumn('subscriptions', 'card_number'));
+        $this->assertFalse(Schema::hasColumn('subscriptions', 'security_code'));
+
+        Http::assertSent(fn (ClientRequest $request): bool => $request->url() === 'https://api.stripe.com/v1/checkout/sessions'
+            && $request->hasHeader('Authorization', 'Bearer sk_test_checkout_key')
+            && $request['mode'] === 'subscription'
+            && $request['line_items'][0]['price_data']['currency'] === 'usd'
+            && $request['line_items'][0]['price_data']['unit_amount'] === 12000
+            && $request['line_items'][0]['price_data']['recurring']['interval'] === 'year'
+            && $request['line_items'][0]['price_data']['product_data']['name'] === 'Household Plus'
+            && $request['metadata']['local_subscription_id'] === (string) $selection->id
+            && ! array_key_exists('card_number', $request->data())
+            && ! array_key_exists('security_code', $request->data()));
 
         $this->actingAs($user)
-            ->get(route('checkout.confirmation', ['subscriptionId' => $selection->id]))
+            ->get(route('checkout.confirmation', ['subscriptionId' => $selection->id]).'?session_id=cs_test_checkout_123')
             ->assertOk()
-            ->assertViewIs('billing.checkout-confirmation')
-            ->assertSee('Your plan selection is saved')
-            ->assertSee('No payment was processed')
-            ->assertSee('your current plan access has not changed');
+            ->assertSee('Confirming your checkout')
+            ->assertSee('No real payment will be made');
+    }
+
+    public function test_checkout_fails_closed_without_a_test_mode_secret_key(): void
+    {
+        config(['services.stripe.secret_key' => 'sk_live_not_allowed']);
+        Http::preventStrayRequests();
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from(route('home').'#pricing')
+            ->post(route('checkout.store', ['plan' => 'plus', 'interval' => 'month']))
+            ->assertRedirect(route('home').'#pricing')
+            ->assertSessionHasErrors('checkout');
+
+        $this->assertDatabaseCount('subscriptions', 0);
+    }
+
+    public function test_stripe_api_failure_is_not_reported_as_a_successful_checkout(): void
+    {
+        config(['services.stripe.secret_key' => 'sk_test_checkout_key']);
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions' => Http::response(['error' => ['message' => 'Unavailable']], 503),
+        ]);
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from(route('home').'#pricing')
+            ->post(route('checkout.store', ['plan' => 'family', 'interval' => 'month']))
+            ->assertRedirect(route('home').'#pricing')
+            ->assertSessionHasErrors('checkout');
+
+        $this->assertDatabaseHas('subscriptions', [
+            'user_id' => $user->id,
+            'plan_key' => 'family',
+            'status' => 'checkout_failed',
+        ]);
     }
 
     public function test_checkout_requires_authentication_and_only_accepts_known_plan_choices(): void
@@ -120,27 +113,48 @@ class CheckoutTest extends TestCase
         $this->post(route('checkout.store', ['plan' => 'plus', 'interval' => 'month']))
             ->assertRedirect(route('login'));
 
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
+        $this->actingAs(User::factory()->create())
             ->post('/checkout/unknown/month')
             ->assertNotFound();
 
         $this->assertDatabaseCount('subscriptions', 0);
     }
 
-    public function test_plan_selection_confirmation_is_scoped_to_its_owner(): void
+    public function test_checkout_confirmation_and_cancel_route_are_scoped_to_the_owner(): void
     {
         $owner = User::factory()->create();
         $otherUser = User::factory()->create();
         $selection = $owner->subscriptions()->create([
             'plan_key' => 'family',
             'billing_interval' => 'monthly',
-            'status' => 'pending_setup',
+            'status' => 'pending_payment',
         ]);
 
         $this->actingAs($otherUser)
             ->get(route('checkout.confirmation', ['subscriptionId' => $selection->id]))
             ->assertNotFound();
+
+        $this->actingAs($otherUser)
+            ->get(route('checkout.cancel', ['subscriptionId' => $selection->id]))
+            ->assertNotFound();
+
+        $this->assertSame('pending_payment', $selection->fresh()->status);
+    }
+
+    public function test_owner_can_cancel_a_pending_checkout_without_claiming_payment(): void
+    {
+        $user = User::factory()->create();
+        $selection = $user->subscriptions()->create([
+            'plan_key' => 'plus',
+            'billing_interval' => 'monthly',
+            'status' => 'pending_payment',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('checkout.cancel', ['subscriptionId' => $selection->id]))
+            ->assertRedirect(route('home'))
+            ->assertSessionHas('checkout_cancelled');
+
+        $this->assertSame('checkout_cancelled', $selection->fresh()->status);
     }
 }

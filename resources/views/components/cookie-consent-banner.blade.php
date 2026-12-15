@@ -11,12 +11,10 @@
         </div>
     </div>
 </div>
-<button type="button" data-cookie-settings class="fixed bottom-3 right-3 z-40 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-sm text-light-primary shadow hover:bg-light-surface-container-low" aria-label="Open cookie settings">Cookie settings</button>
 <script>
     (function () {
         var storageKey = 'machinexas-cookie-choice-v1';
         var banner = document.getElementById('cookie-consent');
-        var settingsButtons = document.querySelectorAll('[data-cookie-settings]');
         if (!banner) return;
 
         function readChoice() {
@@ -30,10 +28,6 @@
         }
 
         if (!readChoice()) showBanner();
-
-        settingsButtons.forEach(function (button) {
-            button.addEventListener('click', showBanner);
-        });
 
         banner.querySelectorAll('[data-cookie-choice]').forEach(function (button) {
             button.addEventListener('click', function () {
