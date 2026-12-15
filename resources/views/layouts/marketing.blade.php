@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6fafb">
+    <meta name="theme-color" content="#FAFAF8">
     <meta name="description" content="@yield('description', 'A calmer way to learn everyday money skills and organize your household budget.')">
     <title>@yield('title', 'Machinexas — money clarity, one step at a time')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])

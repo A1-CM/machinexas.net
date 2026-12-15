@@ -77,7 +77,7 @@
             @php($percent = $limit > 0 ? min(100, ($spent / $limit) * 100) : 0)
             <div class="progress-row">
                 <div class="progress-row-head"><span>{{ $budget->category }}</span><span>{{ $user->currency }} {{ number_format($spent, 2) }} / {{ number_format($limit, 2) }}</span></div>
-                <div class="progress"><i style="width:{{ number_format($percent, 1, '.', '') }}%;background:{{ $percent >= 100 ? '#b45309' : '#005284' }}"></i></div>
+                <div class="progress"><i style="width:{{ number_format($percent, 1, '.', '') }}%;background:{{ $percent >= 100 ? '#b45309' : '#2E4540' }}"></i></div>
                 @if ($spent >= $limit)<small style="color:#8a4b0c">Recorded spending has reached this limit.</small>@elseif ($percent >= 80)<small style="color:#8a4b0c">Recorded spending is getting close to this limit.</small>@endif
             </div>
         @empty
@@ -98,7 +98,7 @@
             @php($goalPercent = $goalTarget > 0 ? min(100, ($goalSaved / $goalTarget) * 100) : 0)
             <div class="progress-row">
                 <div class="progress-row-head"><strong>{{ $goal->name }}</strong><span>{{ $user->currency }} {{ number_format($goalSaved, 2) }} / {{ number_format($goalTarget, 2) }}</span></div>
-                <div class="progress"><i style="width:{{ number_format($goalPercent, 1, '.', '') }}%;background:#006a61"></i></div>
+                <div class="progress"><i style="width:{{ number_format($goalPercent, 1, '.', '') }}%;background:#408175"></i></div>
                 @if ($goal->target_date)<small style="color:#68787d">Target date: {{ $goal->target_date->format('M j, Y') }}</small>@endif
                 <form class="inline-form" method="POST" action="{{ route('goals.contribute', $goal) }}">@csrf
                     <div class="field"><label for="contribution-{{ $goal->id }}">Record a contribution ({{ $user->currency }})</label><input id="contribution-{{ $goal->id }}" name="amount" type="number" min="0.01" step="0.01" required></div>
