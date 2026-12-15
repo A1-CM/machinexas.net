@@ -4,7 +4,7 @@
 @section('content')
 <section class="panel" style="max-width:720px">
     <h2 style="font-size:14px;margin-top:0">Account currency</h2>
-    <p style="font-size:12px;color:#566267;line-height:1.7">Amounts in your account use one currency code. Machinexas does not convert values between currencies.</p>
+    <p style="font-size:12px;color:#566267;line-height:1.7">Choose the currency you use before adding records or plans. All amounts in your workspace use this one currency code. Machinexas does not convert values between currencies.</p>
     @if ($hasAmounts)<p class="status-message">Currency is locked because this account already has financial records or plans. This keeps existing amounts from being reinterpreted.</p>@else
         <form method="POST" action="{{ route('settings.update') }}">@csrf @method('PUT')
             <div class="field"><label for="name">Name</label><input id="name" name="name" maxlength="120" value="{{ auth()->user()->name }}" required></div>

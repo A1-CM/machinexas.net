@@ -683,7 +683,11 @@ button,a {
   padding:24px 16px;
   display:flex;
   flex-direction:column;
-  gap:25px
+  gap:25px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto
 }
 .app-nav {
   display:grid;
@@ -761,6 +765,107 @@ button,a {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px
+}
+.page-intro {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:18px
+}
+.page-intro h2 {
+  font:600 clamp(25px,3vw,34px)/1.2 var(--serif);
+  margin:10px 0 8px
+}
+.page-intro p:not(.eyebrow) {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+  max-width:700px
+}
+.page-intro .eyebrow {
+  margin:0
+}
+.month-picker {
+  align-items:flex-end;
+  flex-wrap:nowrap
+}
+.month-picker .field {
+  min-width:160px
+}
+.workspace-overview-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 16px
+}
+.overview-panel {
+  min-width:0
+}
+.overview-stats {
+  margin-bottom:16px
+}
+.panel-copy {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:5px 0 0
+}
+.budget-note {
+  color:var(--muted);
+  font-size:10px
+}
+.privacy-note {
+  background:var(--color-surface-low);
+  border-radius:6px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:0 0 14px;
+  padding:12px
+}
+.lesson-row {
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  line-height:1.6;
+  margin:0;
+  padding:10px 0
+}
+.lesson-row:last-child {
+  border-bottom:0
+}
+.overview-action {
+  margin-top:12px
+}
+.activity-filters {
+  align-items:flex-end
+}
+.budget-card,.goal-card {
+  border-bottom:1px solid var(--line);
+  padding:14px 0
+}
+.budget-card:first-of-type,.goal-card:first-of-type {
+  padding-top:0
+}
+.budget-card:last-child,.goal-card:last-child {
+  border-bottom:0
+}
+.goal-card h3 {
+  font-size:14px;
+  margin:0
+}
+.goal-actions {
+  align-items:center;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:10px
+}
+.insight-total {
+  border-top:1px solid var(--line);
+  font-size:12px;
+  margin:14px 0 0;
+  padding-top:14px
 }
 .stat-card,.panel {
   background:#fff;
@@ -1003,6 +1108,21 @@ button,a {
   }
   .two-col {
     grid-template-columns:1fr
+  }
+  .page-intro {
+    align-items:stretch;
+    flex-direction:column;
+    gap:14px
+  }
+  .month-picker {
+    align-items:flex-end;
+    flex-wrap:wrap
+  }
+  .workspace-overview-grid {
+    grid-template-columns:1fr
+  }
+  .overview-stats {
+    grid-template-columns:1fr 1fr
   }
   .app-topbar h1 {
     font-size:25px

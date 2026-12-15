@@ -35,6 +35,101 @@ class FinanceWorkspaceTest extends TestCase
             ->assertDontSee('Private record');
     }
 
+    public function test_new_workspace_pages_require_authentication(): void
+    {
+        foreach (['records.index', 'activity.index', 'budgets.index', 'goals.index', 'insights.index'] as $routeName) {
+            $this->get(route($routeName))->assertRedirect(route('login'));
+        }
+    }
+
+    public function test_activity_filters_records_and_only_shows_the_signed_in_users_data(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $month = now()->startOfMonth()->toDateString();
+        $user->financialEntries()->create([
+            'type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Market basket', 'amount' => 42.50, 'occurred_on' => $month,
+        ]);
+        $user->financialEntries()->create([
+            'type' => 'income', 'category' => 'Salary', 'description' => 'Monthly pay', 'amount' => 1250, 'occurred_on' => $month,
+        ]);
+        $other->financialEntries()->create([
+            'type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Private grocery record', 'amount' => 99, 'occurred_on' => $month,
+        ]);
+
+        $this->actingAs($user)->get(route('activity.index', [
+            'month' => now()->format('Y-m'),
+            'type' => 'expense',
+            'category' => 'Food & groceries',
+        ]))
+            ->assertOk()
+            ->assertSee('Market basket')
+            ->assertDontSee('Monthly pay')
+            ->assertDontSee('Private grocery record');
+    }
+
+    public function test_budget_page_compares_only_the_signed_in_users_selected_month_expenses(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $monthStart = now()->startOfMonth();
+        $user->budgets()->create(['category' => 'Food & groceries', 'limit_amount' => 300, 'month' => $monthStart->toDateString()]);
+        $user->financialEntries()->create([
+            'type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Market', 'amount' => 75, 'occurred_on' => $monthStart->toDateString(),
+        ]);
+        $other->financialEntries()->create([
+            'type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Private market', 'amount' => 250, 'occurred_on' => $monthStart->toDateString(),
+        ]);
+
+        $this->actingAs($user)->get(route('budgets.index', ['month' => $monthStart->format('Y-m')]))
+            ->assertOk()
+            ->assertSee('USD 75.00 spent of 300.00')
+            ->assertSee('USD 225.00 remaining')
+            ->assertDontSee('Private market');
+    }
+
+    public function test_insights_show_six_months_of_user_scoped_recorded_totals_and_category_spending(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $selectedMonth = now()->startOfMonth();
+        $previousMonth = $selectedMonth->subMonth();
+        $user->financialEntries()->createMany([
+            ['type' => 'income', 'category' => 'Salary', 'description' => 'Pay', 'amount' => 1000, 'occurred_on' => $selectedMonth->toDateString()],
+            ['type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Groceries', 'amount' => 125, 'occurred_on' => $selectedMonth->toDateString()],
+            ['type' => 'savings', 'category' => 'Savings', 'description' => 'Contribution', 'amount' => 75, 'occurred_on' => $previousMonth->toDateString()],
+        ]);
+        $other->financialEntries()->create([
+            'type' => 'expense', 'category' => 'Food & groceries', 'description' => 'Private expense', 'amount' => 900, 'occurred_on' => $selectedMonth->toDateString(),
+        ]);
+
+        $this->actingAs($user)->get(route('insights.index', ['month' => $selectedMonth->format('Y-m')]))
+            ->assertOk()
+            ->assertSee('USD 1,000.00')
+            ->assertSee('USD 125.00')
+            ->assertSee('USD 75.00')
+            ->assertSee('Food &amp; groceries', false)
+            ->assertDontSee('Private expense');
+    }
+
+    public function test_records_and_goals_pages_show_helpful_empty_states(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('records.index'))
+            ->assertOk()
+            ->assertSee('No records yet.')
+            ->assertSee('Add a record');
+
+        $this->actingAs($user)->get(route('goals.index'))
+            ->assertOk()
+            ->assertSee('You have not created a savings goal yet.');
+
+        $this->actingAs($user)->get(route('insights.index'))
+            ->assertOk()
+            ->assertSee('No expense records are available');
+    }
+
     public function test_user_cannot_remove_another_users_financial_record(): void
     {
         $owner = User::factory()->create();

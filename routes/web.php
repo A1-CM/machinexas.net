@@ -60,6 +60,11 @@ Route::middleware('guest')->group(function (): void {
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [WorkspaceController::class, 'index'])->name('dashboard');
+    Route::get('/records', [WorkspaceController::class, 'records'])->name('records.index');
+    Route::get('/activity', [WorkspaceController::class, 'activity'])->name('activity.index');
+    Route::get('/budgets', [WorkspaceController::class, 'budgets'])->name('budgets.index');
+    Route::get('/goals', [WorkspaceController::class, 'goals'])->name('goals.index');
+    Route::get('/insights', [WorkspaceController::class, 'insights'])->name('insights.index');
     Route::post('/entries', [FinancialEntryController::class, 'store'])->name('entries.store');
     Route::delete('/entries/{entryId}', [FinancialEntryController::class, 'destroy'])->whereNumber('entryId')->name('entries.destroy');
     Route::post('/budgets', [BudgetController::class, 'store'])->name('budgets.store');

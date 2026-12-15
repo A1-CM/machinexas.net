@@ -12,12 +12,15 @@
     <aside class="app-sidebar">
         <a class="brand" href="{{ route('dashboard') }}"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span></span><span class="brand-name">machinexas.net</span></a>
         <nav class="app-nav" aria-label="Workspace">
-            <a class="active" href="{{ route('dashboard') }}#coach"><span class="material-symbols-outlined text-[18px]">chat_bubble</span>AI Coach</a>
-            <a href="{{ route('dashboard') }}#budget"><span class="material-symbols-outlined text-[18px]">pie_chart</span>Monthly Budget</a>
-            <a href="{{ route('learning.index') }}"><span class="material-symbols-outlined text-[18px]">menu_book</span>Money Lessons</a>
-            <a href="{{ route('dashboard') }}#goals"><span class="material-symbols-outlined text-[18px]">savings</span>Savings Goals</a>
-            <a href="{{ route('dashboard') }}#records">Income &amp; expenses</a>
-            <a href="{{ route('settings.index') }}">Household settings</a>
+            <a @class(['active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}"><span class="material-symbols-outlined text-[18px]">space_dashboard</span>Overview</a>
+            <a @class(['active' => request()->routeIs('records.*')]) @if (request()->routeIs('records.*')) aria-current="page" @endif href="{{ route('records.index') }}"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Records</a>
+            <a @class(['active' => request()->routeIs('activity.*')]) @if (request()->routeIs('activity.*')) aria-current="page" @endif href="{{ route('activity.index') }}"><span class="material-symbols-outlined text-[18px]">history</span>Activity</a>
+            <a @class(['active' => request()->routeIs('budgets.*')]) @if (request()->routeIs('budgets.*')) aria-current="page" @endif href="{{ route('budgets.index') }}"><span class="material-symbols-outlined text-[18px]">pie_chart</span>Budgets</a>
+            <a @class(['active' => request()->routeIs('goals.*')]) @if (request()->routeIs('goals.*')) aria-current="page" @endif href="{{ route('goals.index') }}"><span class="material-symbols-outlined text-[18px]">savings</span>Goals</a>
+            <a @class(['active' => request()->routeIs('insights.*')]) @if (request()->routeIs('insights.*')) aria-current="page" @endif href="{{ route('insights.index') }}"><span class="material-symbols-outlined text-[18px]">query_stats</span>Insights</a>
+            <a @class(['active' => request()->routeIs('coach.*')]) @if (request()->routeIs('coach.*')) aria-current="page" @endif href="{{ route('coach.index') }}"><span class="material-symbols-outlined text-[18px]">chat</span>Money Coach</a>
+            <a @class(['active' => request()->routeIs('learning.*')]) @if (request()->routeIs('learning.*')) aria-current="page" @endif href="{{ route('learning.index') }}"><span class="material-symbols-outlined text-[18px]">menu_book</span>Lessons</a>
+            <a @class(['active' => request()->routeIs('settings.*')]) @if (request()->routeIs('settings.*')) aria-current="page" @endif href="{{ route('settings.index') }}"><span class="material-symbols-outlined text-[18px]">settings</span>Settings</a>
             @if (auth()->user()->is_admin)<a href="{{ route('admin.index') }}">Administration</a><a href="{{ route('admin.users.index') }}">Manage accounts</a><a href="{{ route('admin.lessons.index') }}">Manage lessons</a>@endif
         </nav>
         <div class="account-identity">
@@ -28,7 +31,7 @@
         <header class="app-topbar">
             <div>
                 <nav class="mobile-app-menu" aria-label="Workspace">
-                    <a href="{{ route('dashboard') }}">Overview</a><a href="{{ route('dashboard') }}#records">Records</a><a href="{{ route('dashboard') }}#budgets">Budgets</a><a href="{{ route('dashboard') }}#goals">Goals</a><a href="{{ route('coach.index') }}">Chat</a><a href="{{ route('learning.index') }}">Lessons</a><a href="{{ route('settings.index') }}">Settings</a>@if (auth()->user()->is_admin)<a href="{{ route('admin.index') }}">Admin</a>@endif
+                    <a href="{{ route('dashboard') }}">Overview</a><a href="{{ route('records.index') }}">Records</a><a href="{{ route('activity.index') }}">Activity</a><a href="{{ route('budgets.index') }}">Budgets</a><a href="{{ route('goals.index') }}">Goals</a><a href="{{ route('insights.index') }}">Insights</a><a href="{{ route('coach.index') }}">Coach</a><a href="{{ route('learning.index') }}">Lessons</a><a href="{{ route('settings.index') }}">Settings</a>@if (auth()->user()->is_admin)<a href="{{ route('admin.index') }}">Admin</a>@endif
                 </nav>
                 <h1>@yield('page-title', 'Household AI Coach')</h1>
             </div>
