@@ -33,6 +33,62 @@ const publicChatTranscript = document.querySelector('[data-public-chat-transcrip
 const publicChatInput = document.querySelector('[data-public-chat-input]');
 const publicChatError = document.querySelector('[data-public-chat-error]');
 const publicChatHistory = [];
+const publicChatToggle = document.querySelector('[data-public-chat-toggle]');
+const publicChatWindow = document.querySelector('[data-public-chat-window]');
+const publicChatClose = document.querySelector('[data-public-chat-close]');
+
+function openPublicChat() {
+    if (!publicChatToggle || !publicChatWindow) {
+        return;
+    }
+
+    publicChatWindow.hidden = false;
+    publicChatToggle.setAttribute('aria-expanded', 'true');
+    publicChatInput?.focus();
+}
+
+function closePublicChat() {
+    if (!publicChatToggle || !publicChatWindow) {
+        return;
+    }
+
+    publicChatWindow.hidden = true;
+    publicChatToggle.setAttribute('aria-expanded', 'false');
+    publicChatToggle.focus();
+}
+
+publicChatToggle?.addEventListener('click', () => {
+    if (publicChatWindow?.hidden) {
+        openPublicChat();
+    } else {
+        closePublicChat();
+    }
+});
+publicChatClose?.addEventListener('click', closePublicChat);
+document.querySelectorAll('[data-public-chat-open]').forEach((button) => {
+    button.addEventListener('click', openPublicChat);
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && publicChatWindow && !publicChatWindow.hidden) {
+        closePublicChat();
+    }
+});
+
+const cookieConsentBanner = document.getElementById('cookie-consent');
+if (cookieConsentBanner && document.body) {
+    const syncCookieBannerOffset = () => {
+        const isVisible = !cookieConsentBanner.classList.contains('hidden');
+        document.body.classList.toggle('cookie-consent-visible', isVisible);
+        if (isVisible) {
+            document.body.style.setProperty('--cookie-consent-height', `${cookieConsentBanner.getBoundingClientRect().height}px`);
+        } else {
+            document.body.style.removeProperty('--cookie-consent-height');
+        }
+    };
+
+    syncCookieBannerOffset();
+    new MutationObserver(syncCookieBannerOffset).observe(cookieConsentBanner, { attributes: true, attributeFilter: ['class'] });
+}
 
 document.querySelectorAll('[data-chat-suggestion]').forEach((suggestion) => {
     suggestion.addEventListener('click', () => {
@@ -40,6 +96,7 @@ document.querySelectorAll('[data-chat-suggestion]').forEach((suggestion) => {
             return;
         }
 
+        openPublicChat();
         publicChatInput.value = suggestion.dataset.chatSuggestion ?? '';
         publicChatForm.requestSubmit();
     });

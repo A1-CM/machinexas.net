@@ -159,6 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="@yield('body-class', 'bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden')">
 @yield('content')
+@include('components.public-chat-widget')
 @include('components.cookie-consent-banner')
 </body>
 </html>

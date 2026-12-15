@@ -5,6 +5,7 @@
             <h3 id="public-chat-title">Start a conversation</h3>
         </div>
         <span class="support-status"><span aria-hidden="true"></span> Ready to chat</span>
+        <button class="public-chat-close" type="button" data-public-chat-close aria-label="Close AI guide">×</button>
     </div>
     <p class="chat-privacy-note">Ask about Machinexas or general money topics. Don’t share private account or card details. <a href="{{ route('privacy') }}">Privacy</a></p>
     <div class="public-chat-transcript" data-public-chat-transcript aria-live="polite" aria-relevant="additions text">

@@ -180,7 +180,12 @@
 
           <!-- Public chatbot conversation -->
           <div class="lg:w-7/12 w-full relative">
-            @include('components.public-chatbot')
+            <div class="public-chat-preview">
+              <span class="support-kicker">Machinexas AI guide</span>
+              <h3>Ask a money question</h3>
+              <p>Start a conversation about the site or general money topics. The guide stays available as you browse.</p>
+              <button type="button" class="public-chat-open-button" data-public-chat-open>Open the AI guide</button>
+            </div>
           </div>
         </div>
       </section>

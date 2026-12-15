@@ -6,6 +6,20 @@ use Tests\TestCase;
 
 class AuthenticationPagesTest extends TestCase
 {
+    public function test_public_chat_launcher_and_conversation_are_rendered_on_site_pages(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Chat with the AI guide')
+            ->assertSee('Start a conversation')
+            ->assertSee('Type your question…');
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Chat with the AI guide')
+            ->assertSee('public-chat-window');
+    }
+
     public function test_sign_in_and_registration_pages_follow_the_provided_auth_design(): void
     {
         $this->get(route('login'))
