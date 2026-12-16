@@ -209,14 +209,27 @@
             <div class="lg:w-4/12 w-full p-gutter-xl border-t lg:border-t-0 lg:border-r border-light-outline-variant flex flex-col gap-gutter-md">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Starter</h3>
               <p class="font-mono text-mono-lg text-light-on-surface tabular-nums">$0 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manual income and expense records, category budgets, savings goals, and general money lessons.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">A practical starting point for organizing the money details you choose to track.</p>
+              <ul class="plan-features font-body text-body-sm text-light-on-surface-variant">
+                <li>Record income, expenses, and savings manually</li>
+                <li>Set monthly category budgets</li>
+                <li>Create savings goals and record contributions</li>
+                <li>Review a monthly overview and recent activity</li>
+                <li>Explore six-month insights and money lessons</li>
+              </ul>
               <a href="{{ route('register') }}" class="font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">Start free →</a>
             </div>
             <div class="lg:w-4/12 w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm"><h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Household Plus</h3><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Popular</span></div>
               <p id="plus-price" data-monthly-price="$12" data-yearly-price="$10" class="font-mono text-mono-lg text-light-on-primary tabular-nums">$12 <span class="font-body text-body-sm text-light-on-primary-container">/ month</span></p>
               <p id="plus-billing-note" class="font-body text-body-sm text-light-on-primary-container">Billed monthly</p>
-              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container"><li>More guided learning resources</li><li>Additional budgeting reports</li></ul>
+              <ul class="plan-features font-body text-body-sm text-light-on-primary-container">
+                <li>Everything in Starter</li>
+                <li>More guided learning resources</li>
+                <li>Additional budget and insights reports</li>
+                <li>General educational AI guide</li>
+                <li>Choose monthly or annual billing</li>
+              </ul>
               <form data-plan-checkout="plus" method="POST" action="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.store', ['plan' => 'plus', 'interval' => 'year']) }}" class="mt-gutter-sm">
                 @csrf
                 <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Choose Household Plus</button>
@@ -226,14 +239,20 @@
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Family Coach</h3>
               <p id="family-price" data-monthly-price="$24" data-yearly-price="$19" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$24 <span class="font-body text-body-sm text-light-on-surface-variant">/ month</span></p>
               <p id="family-billing-note" class="font-body text-body-sm text-light-on-surface-variant">Billed monthly</p>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expanded learning, planning and reporting tools for families.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">More room for households to learn, plan, and review the details they enter.</p>
+              <ul class="plan-features font-body text-body-sm text-light-on-surface-variant">
+                <li>Everything in Starter</li>
+                <li>Expanded family-focused learning resources</li>
+                <li>Planning tools for multiple savings goals</li>
+                <li>Additional household budget reports</li>
+                <li>Choose monthly or annual billing</li>
+              </ul>
               <form data-plan-checkout="family" method="POST" action="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'month']) }}" data-monthly-url="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'month']) }}" data-yearly-url="{{ route('checkout.store', ['plan' => 'family', 'interval' => 'year']) }}" class="pt-gutter-sm">
                 @csrf
                 <button type="submit" class="font-label text-label-lg text-light-primary hover:underline">Choose Family Coach →</button>
               </form>
             </div>
           </div>
-          <p class="max-w-3xl font-body text-body-sm text-light-on-surface-variant">Checkout is hosted by Stripe and this installation accepts test-mode keys only. Stripe test payments do not move real money. Card details are entered on Stripe and are not stored by Machinexas.</p>
         </div>
       </section>
 

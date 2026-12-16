@@ -1,5 +1,17 @@
 .marketing-nav{display:flex;align-items:center;gap:24px;font:600 13px/1.4 'Plus Jakarta Sans',sans-serif;color:#2E4540}
 .marketing-nav a:hover,.marketing-sign-in:hover{color:#2E4540}
+.marketing-nav a{position:relative;transition:color .18s ease}
+.marketing-nav a.is-active,.marketing-sign-in.is-active{color:#408175}
+.marketing-nav a.is-active::after{position:absolute;right:0;bottom:-7px;left:0;height:2px;border-radius:2px;background:#408175;content:""}
+.marketing-sign-in.is-active{text-decoration:underline;text-underline-offset:4px}
+.marketing-nav-cta.is-active{background:#408175;box-shadow:0 0 0 3px #4081752b}
+.marketing-nav-cta:focus-visible,.marketing-sign-in:focus-visible{outline:3px solid #408175;outline-offset:3px}
+.marketing-nav-cta.is-active:focus-visible{outline-color:#2E4540}
+.marketing-nav a[aria-current="page"],.marketing-nav a[aria-current="location"]{font-weight:700}
+#story-features,#playground,#pricing,#contact{scroll-margin-top:88px}
+.plan-features{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.plan-features li{position:relative;padding-left:20px}
+.plan-features li::before{position:absolute;left:0;color:#408175;font-weight:700;content:"✓"}
 .marketing-nav-actions{display:flex;align-items:center;gap:20px;font:600 13px 'Plus Jakarta Sans',sans-serif}
 .marketing-sign-in{color:#2E4540}
 .marketing-nav-cta{display:inline-flex;align-items:center;gap:8px;background:#2E4540;color:#fff;padding:11px 16px;border-radius:6px;transition:transform .18s ease,background .18s ease}

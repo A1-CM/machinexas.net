@@ -10,15 +10,15 @@
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </button>
     <nav class="marketing-nav" data-marketing-nav aria-label="Primary navigation">
-      <a href="{{ route('about') }}">About</a>
-      <a href="{{ route('home') }}#story-features">Approach</a>
-      <a href="{{ route('home') }}#playground">AI Guide</a>
-      <a href="{{ route('home') }}#pricing">Pricing</a>
-      <a href="{{ route('home') }}#contact">Contact</a>
+      <a href="{{ route('about') }}" @class(['is-active' => request()->routeIs('about')]) @if (request()->routeIs('about')) aria-current="page" @endif>About</a>
+      <a href="{{ route('home') }}#story-features" data-section-nav-link="story-features">Approach</a>
+      <a href="{{ route('home') }}#playground" data-section-nav-link="playground">AI Guide</a>
+      <a href="{{ route('home') }}#pricing" data-section-nav-link="pricing">Pricing</a>
+      <a href="{{ route('home') }}#contact" data-section-nav-link="contact">Contact</a>
     </nav>
     <div class="marketing-nav-actions">
-      <a class="marketing-sign-in" href="{{ route('login') }}">Sign in</a>
-      <a class="marketing-nav-cta" href="{{ route('product') }}">Explore product</a>
+      <a class="marketing-sign-in @if (request()->routeIs('login')) is-active @endif" href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif>Sign in</a>
+      <a class="marketing-nav-cta @if (request()->routeIs('product')) is-active @endif" href="{{ route('product') }}" @if (request()->routeIs('product')) aria-current="page" @endif>Explore product</a>
     </div>
   </div>
 </header>

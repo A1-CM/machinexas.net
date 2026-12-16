@@ -180,11 +180,62 @@ publicChatForm?.addEventListener('submit', async (event) => {
 
 const menuToggle = document.querySelector('[data-marketing-menu-toggle]');
 const marketingNav = document.querySelector('[data-marketing-nav]');
-menuToggle?.addEventListener('click', () => {
-    const isExpanded = menuToggle.getAttribute('aria-expanded') !== 'true';
+const setMarketingMenuExpanded = (isExpanded) => {
+    if (!menuToggle || !marketingNav) {
+        return;
+    }
+
     menuToggle.setAttribute('aria-expanded', String(isExpanded));
-    marketingNav?.classList.toggle('is-open', isExpanded);
+    menuToggle.setAttribute('aria-label', isExpanded ? 'Close navigation menu' : 'Open navigation menu');
+    marketingNav.classList.toggle('is-open', isExpanded);
+};
+
+menuToggle?.addEventListener('click', () => {
+    setMarketingMenuExpanded(menuToggle.getAttribute('aria-expanded') !== 'true');
 });
+
+marketingNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMarketingMenuExpanded(false));
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+        setMarketingMenuExpanded(false);
+        menuToggle.focus();
+    }
+});
+
+const sectionNavLinks = marketingNav?.querySelectorAll('[data-section-nav-link]') ?? [];
+const navigableSections = Array.from(sectionNavLinks)
+    .map((link) => ({ link, section: document.getElementById(link.dataset.sectionNavLink) }))
+    .filter(({ section }) => section);
+
+if (navigableSections.length > 0) {
+    const updateActiveSection = () => {
+        const headerHeight = document.querySelector('[data-marketing-header]')?.getBoundingClientRect().height ?? 0;
+        const activeSection = window.scrollY + headerHeight + 48 >= document.documentElement.scrollHeight - window.innerHeight
+            ? navigableSections.at(-1)?.section
+            : navigableSections
+                .filter(({ section }) => section.getBoundingClientRect().top <= headerHeight + 48)
+                .at(-1)?.section;
+
+        navigableSections.forEach(({ link, section }) => {
+            const isActive = section === activeSection;
+            link.classList.toggle('is-active', isActive);
+
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('hashchange', updateActiveSection);
+    requestAnimationFrame(updateActiveSection);
+}
 
 document.querySelectorAll('.hero-cta').forEach((button) => {
     button.addEventListener('pointermove', (event) => {
