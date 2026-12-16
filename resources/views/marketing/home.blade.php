@@ -140,6 +140,36 @@
         </div>
       </section>
 
+      <section id="sample-month" class="border-y border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="mx-auto grid max-w-[1100px] items-center gap-12 px-page-margin lg:grid-cols-2">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <span class="font-label text-label-sm text-light-secondary">An illustrative example</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">A month, made easier to review.</h2>
+            <p class="max-w-xl font-body text-body-md leading-7 text-light-on-surface-variant">Start with information you enter yourself. Machinexas organizes it into budget and savings progress you can check and update as the month moves along.</p>
+            <a href="{{ route('product') }}" class="font-label text-label-lg text-light-primary hover:underline">See how the workspace works <span aria-hidden="true">→</span></a>
+          </div>
+
+          <ol class="flex flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg" aria-label="Illustrative monthly budgeting walkthrough">
+            <li class="flex gap-gutter-md">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-md text-light-primary">01</span>
+              <div><h3 class="font-title text-title-md text-light-on-surface">Enter the numbers</h3><p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Enter a sample $3,200 monthly income and add expenses as they happen.</p></div>
+            </li>
+            <li class="flex gap-gutter-md">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-md text-light-primary">02</span>
+              <div><h3 class="font-title text-title-md text-light-on-surface">Choose a category limit</h3><p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Set a $600 monthly grocery budget that suits your plan.</p></div>
+            </li>
+            <li class="flex gap-gutter-md">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-md text-light-primary">03</span>
+              <div class="w-full"><h3 class="font-title text-title-md text-light-on-surface">Review what you recorded</h3><p class="mt-1 font-body text-body-sm text-light-on-surface-variant">$450 entered for groceries is 75% of that chosen limit.</p><div class="mt-2 h-2 overflow-hidden rounded-full bg-light-surface-container"><div class="h-full w-3/4 rounded-full bg-light-secondary" role="img" aria-label="Illustrative grocery budget is 75 percent used"></div></div></div>
+            </li>
+            <li class="flex gap-gutter-md">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-md text-light-primary">04</span>
+              <div><h3 class="font-title text-title-md text-light-on-surface">Keep a goal in view</h3><p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Set a $500 savings target and record a $100 contribution.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <section class="border-y border-light-outline-variant bg-light-surface-container-low py-section">
         <div class="mx-auto flex max-w-[1100px] flex-col items-center gap-10 px-page-margin lg:flex-row">
           <figure class="w-full overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest lg:w-7/12">
@@ -256,13 +286,52 @@
         </div>
       </section>
 
-      <!-- Editorial product principles in the source design's staggered quote layout. -->
+      <!-- Practical examples for the people the current individual workspace serves. -->
       <section id="stories" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
-        <div class="max-w-[1100px] mx-auto px-page-margin flex flex-col gap-12">
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Designed for calmer money check-ins.</h2>
-          <div class="flex flex-col gap-10">
-            <blockquote class="md:w-9/12 flex flex-col gap-gutter-sm border-l-2 border-light-primary pl-gutter-lg"><p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">“Keep the numbers you enter, the totals the app calculates, and your next steps easy to review.”</p><footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Personal budgeting · Based on your records</footer></blockquote>
-            <blockquote class="md:w-9/12 md:ml-auto flex flex-col gap-gutter-sm border-l-2 border-light-secondary pl-gutter-lg"><p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">“Learn the basics in plain language, at your own pace, with a guide that is clear about its limits.”</p><footer data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Financial education · General information</footer></blockquote>
+        <div class="mx-auto flex max-w-[1100px] flex-col gap-10 px-page-margin">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-sm text-light-secondary">Find your first step</span>
+            <h2 class="mt-2 font-headline text-headline-lg text-light-on-surface text-balance">Different money questions. One place to start.</h2>
+          </div>
+          <div class="grid gap-gutter-md md:grid-cols-3">
+            <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">school</span>
+              <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For students planning a month</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Enter the income and expenses you want to track, then set category budgets to see how your month is shaping up.</p>
+            </article>
+            <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">savings</span>
+              <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For early careers and new goals</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Choose a savings target, record contributions as you make them, and review progress alongside your budget.</p>
+            </article>
+            <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">menu_book</span>
+              <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For organizing household expenses</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Keep manually entered expenses, category limits, and savings goals together in your personal workspace.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="data-clarity" class="py-section border-t border-light-outline-variant">
+        <div class="mx-auto flex max-w-[1100px] flex-col gap-10 px-page-margin">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-sm text-light-secondary">Clear about the details</span>
+            <h2 class="mt-2 font-headline text-headline-lg text-light-on-surface text-balance">Know what you enter, what is calculated, and what the guide can answer.</h2>
+          </div>
+          <div class="grid gap-gutter-md md:grid-cols-3">
+            <article class="border-t-2 border-light-primary pt-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface">You enter</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Income, expenses, category budgets, and savings contributions are added by you. Bank connections are not included.</p>
+            </article>
+            <article class="border-t-2 border-light-secondary pt-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface">Machinexas calculates</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Workspace totals and progress reflect the records and limits in your signed-in account.</p>
+            </article>
+            <article class="border-t-2 border-light-primary pt-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface">The AI guide explains</h3>
+              <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">It answers general money questions for learning. It cannot see your account records and does not provide individualized financial advice.</p>
+            </article>
           </div>
         </div>
       </section>
