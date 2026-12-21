@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#FAFAF8">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <title>@yield('title', 'Workspace — Machinexas')</title>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -10,7 +12,7 @@
 <body>
 <div class="app-shell">
     <aside class="app-sidebar">
-        <a class="brand" href="{{ route('dashboard') }}"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span></span><span class="brand-name">machinexas.net</span></a>
+        <a class="brand" href="{{ route('dashboard') }}" aria-label="Machinexas dashboard"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas"></a>
         <nav class="app-nav" aria-label="Workspace">
             <a @class(['active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}"><span class="material-symbols-outlined text-[18px]">space_dashboard</span>Overview</a>
             <a @class(['active' => request()->routeIs('records.*')]) @if (request()->routeIs('records.*')) aria-current="page" @endif href="{{ route('records.index') }}"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Records</a>

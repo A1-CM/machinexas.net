@@ -4,9 +4,8 @@
 <main class="min-h-screen flex flex-col items-center justify-center px-page-margin py-section">
   <div class="w-full max-w-md flex flex-col gap-gutter-lg">
     <div class="flex justify-center">
-      <a href="{{ route('home') }}" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span></span>
-        <span class="font-title text-title-lg">machinexas.net</span>
+      <a href="{{ route('home') }}" class="inline-flex items-center text-light-on-surface" aria-label="Machinexas home">
+        <img class="brand-logo brand-logo-auth" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
       </a>
     </div>
     <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">

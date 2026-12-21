@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#FAFAF8">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <meta name="description" content="@yield('description', 'A calmer way to learn everyday money skills and organize your household budget.')">
     <title>@yield('title', 'Machinexas — money clarity, one step at a time')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -12,8 +14,7 @@
     <header class="site-header" data-site-header>
         <div class="container nav-row">
             <a class="brand" href="{{ route('home') }}" aria-label="Machinexas home">
-                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M6 7v11h12V7M9 11h6M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span class="brand-name">machinexas.net</span>
+                <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="{{ route('home') }}#features">What you can do</a>
@@ -33,7 +34,7 @@
         <div class="container">
             <div class="footer-row">
                 <div>
-                    <a class="brand" href="{{ route('home') }}"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M6 7v11h12V7M9 11h6M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-name">machinexas.net</span></a>
+                    <a class="brand" href="{{ route('home') }}" aria-label="Machinexas home"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas"></a>
                     <p class="footer-copy">Plainspoken financial education and practical budgeting tools for everyday life.</p>
                 </div>
                 <nav class="footer-links" aria-label="Footer navigation">

@@ -1,10 +1,7 @@
 <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur" data-marketing-header>
   <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-page-margin">
-    <a href="{{ route('home') }}" class="flex items-center gap-2 text-light-on-surface" aria-label="Machinexas home">
-      <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-primary text-light-on-primary" aria-hidden="true">
-        <span class="material-symbols-outlined text-[19px]">account_balance_wallet</span>
-      </span>
-      <span class="font-title text-title-md">machinexas.net</span>
+    <a href="{{ route('home') }}" class="flex items-center text-light-on-surface" aria-label="Machinexas home">
+      <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
     </a>
     <button class="marketing-menu-toggle" type="button" data-marketing-menu-toggle aria-label="Open navigation menu" aria-expanded="false">
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>

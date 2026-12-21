@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
   <meta name="description" content="@yield('description', 'Everyday money skills and household budgeting, in a calm and clear workspace.')">
   <title>@yield('title', 'Machinexas — money clarity')</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>

@@ -2,9 +2,8 @@
   <div class="mx-auto max-w-[1200px] px-page-margin py-12">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <a href="{{ route('home') }}" class="flex items-center gap-2 text-light-on-surface" aria-label="Machinexas home">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-primary text-light-on-primary" aria-hidden="true"><span class="material-symbols-outlined text-[19px]">account_balance_wallet</span></span>
-          <span class="font-title text-title-md">machinexas.net</span>
+        <a href="{{ route('home') }}" class="flex items-center text-light-on-surface" aria-label="Machinexas home">
+          <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
         </a>
         <p class="mt-4 max-w-sm font-body text-body-sm leading-6 text-light-on-surface-variant">Practical budgeting tools and plainspoken financial education for everyday decisions.</p>
       </div>
