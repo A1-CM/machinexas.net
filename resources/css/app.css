@@ -166,13 +166,13 @@ button,a {
 .brand-logo {
   display:block;
   width:auto;
-  height:36px;
-  max-width:min(176px,45vw);
+  height:28px;
+  max-width:min(140px,42vw);
   object-fit:contain
 }
 .brand-logo-auth {
-  height:44px;
-  max-width:min(220px,70vw)
+  height:34px;
+  max-width:min(170px,65vw)
 }
 .nav-links {
   display:flex;
