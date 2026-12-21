@@ -28,7 +28,7 @@ class CheckoutTest extends TestCase
             ->assertSee('Set monthly category budgets', false)
             ->assertSee('Additional household budget reports', false)
             ->assertSee('data-section-nav-link="pricing"', false)
-            ->assertSee('An illustrative example', false)
+            ->assertSee('Illustrative walkthrough', false)
             ->assertSee('$3,200 monthly income', false)
             ->assertSee('$450 entered for groceries is 75%', false)
             ->assertSee('Find your first step', false)

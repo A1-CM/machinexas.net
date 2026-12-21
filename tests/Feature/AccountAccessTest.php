@@ -13,7 +13,26 @@ class AccountAccessTest extends TestCase
 
     public function test_public_landing_page_and_sign_in_page_render(): void
     {
-        $this->get(route('home'))->assertOk()->assertSee('Money clarity,')->assertSee('Pricing');
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Outsmart Your Spending Before Payday Does')
+            ->assertSee('Chat through money basics, map every expense, and turn small savings into goals you can actually reach.')
+            ->assertSee('Explore Nexa X1')
+            ->assertSee('Three quiet shifts that change how you handle money.')
+            ->assertSee('Go from Income to Goal in Four Moves')
+            ->assertSee('Stay in Charge of What You Earn, Spend and Save.')
+            ->assertSee('Pricing');
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('Making Your Money Basics Easier to Understand')
+            ->assertSee('Discover Nexa X1');
+
+        $this->get(route('product'))
+            ->assertOk()
+            ->assertSee('Nexa X1')
+            ->assertDontSee('Compass');
+
         $this->get(route('login'))->assertOk()->assertSee('Welcome back');
     }
 

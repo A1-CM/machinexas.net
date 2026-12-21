@@ -10,9 +10,9 @@
     <section class="mx-auto grid max-w-[1200px] items-center gap-12 px-page-margin py-16 lg:grid-cols-2 lg:py-24">
       <div class="flex flex-col items-start gap-5">
         <span class="font-label text-label-sm uppercase tracking-[.14em] text-light-secondary">About Machinexas</span>
-        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Money tools should make life feel <em class="text-light-primary">clearer.</em></h1>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Making Your Money Basics Easier to Understand</h1>
         <p class="max-w-xl font-body text-body-lg leading-8 text-light-on-surface-variant">Machinexas makes everyday budgeting and financial learning more approachable with a simple workspace, practical lessons, and an AI learning guide for general questions.</p>
-        <a href="{{ route('product') }}" class="hero-cta inline-flex items-center justify-center rounded bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary">Discover Machinexas Compass</a>
+        <a href="{{ route('product') }}" class="hero-cta inline-flex items-center justify-center rounded bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary">Discover Nexa X1</a>
       </div>
       <figure class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest">
         <img src="{{ asset('images/team-collaboration.png') }}" alt="Illustrative image of colleagues collaborating around a table" class="h-[340px] w-full object-cover md:h-[440px]">

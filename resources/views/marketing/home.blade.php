@@ -17,16 +17,16 @@
           <!-- Left: Sweeping Editorial Typography -->
           <div class="lg:w-7/12 flex flex-col items-start gap-gutter-lg relative z-10">
             <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Money clarity, <em class="italic text-light-primary font-display">spoken</em> like a neighbor—not a spreadsheet.
+              Outsmart Your Spending Before Payday Does
             </h1>
 
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
-              Record income, expenses, budgets, and savings goals in one workspace. Explore short money lessons and ask the AI coach general questions about everyday finances.
+              Chat through money basics, map every expense, and turn small savings into goals you can actually reach.
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <a href="{{ route('product') }}" class="hero-cta inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
-                <span data-design-text-token="label-lg">Explore Machinexas Compass</span>
+                <span data-design-text-token="label-lg">Explore Nexa X1</span>
               </a>
               <a href="{{ route('product') }}#journey" class="hero-cta inline-flex items-center justify-center px-gutter-lg py-2.5 rounded border border-light-primary bg-light-surface-container-lowest font-label text-label-lg text-light-primary">
                 <span>See the product journey</span>
@@ -92,7 +92,7 @@
         <div class="max-w-[1100px] mx-auto px-page-margin flex flex-col gap-16">
           <div class="max-w-xl flex flex-col gap-gutter-sm">
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
-              Three quiet shifts that change how your home handles money.
+              Three quiet shifts that change how you handle money.
             </h2>
           </div>
 
@@ -143,8 +143,8 @@
       <section id="sample-month" class="border-y border-light-outline-variant bg-light-surface-container-low py-section">
         <div class="mx-auto grid max-w-[1100px] items-center gap-12 px-page-margin lg:grid-cols-2">
           <div class="flex flex-col items-start gap-gutter-md">
-            <span class="font-label text-label-sm text-light-secondary">An illustrative example</span>
-            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">A month, made easier to review.</h2>
+            <span class="font-label text-label-sm text-light-secondary">Illustrative walkthrough</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Go from Income to Goal in Four Moves</h2>
             <p class="max-w-xl font-body text-body-md leading-7 text-light-on-surface-variant">Start with information you enter yourself. Machinexas organizes it into budget and savings progress you can check and update as the month moves along.</p>
             <a href="{{ route('product') }}" class="font-label text-label-lg text-light-primary hover:underline">See how the workspace works <span aria-hidden="true">→</span></a>
           </div>
@@ -177,8 +177,8 @@
             <figcaption class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Illustrative image — not a staff portrait.</figcaption>
           </figure>
           <div class="flex flex-col gap-gutter-md lg:w-5/12">
-            <span class="font-label text-label-sm text-light-secondary">Built around clarity</span>
-            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">A more human way to make a money plan.</h2>
+            <span class="font-label text-label-sm text-light-secondary">Our approach</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Stay in Charge of What You Earn, Spend and Save.</h2>
             <p class="font-body text-body-md leading-7 text-light-on-surface-variant">Machinexas brings the everyday pieces together: records you control, budgets you set, goals you can revisit, and plain-language learning when a term feels unfamiliar.</p>
             <a href="{{ route('about') }}" class="self-start font-label text-label-lg text-light-primary hover:underline">Meet Machinexas <span aria-hidden="true">→</span></a>
           </div>
