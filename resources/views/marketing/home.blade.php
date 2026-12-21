@@ -37,7 +37,7 @@
           <!-- Right: Custom Gouache Illustration + Overlapping Floating Callouts -->
           <div class="lg:w-5/12 relative flex flex-col items-end">
             <div class="w-full rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-              <img src="{{ asset('images/household-budgeting.png') }}" alt="A household planning a budget together at a sunlit table" class="w-full h-80 object-cover">
+              <img src="{{ asset('images/machinexas-home-hero.webp') }}" alt="A household reviewing a budget together at a laptop" class="w-full h-80 object-cover object-center" fetchpriority="high">
             </div>
 
             <!-- Overlapping Floating Chat Note (breaks the frame) -->
@@ -124,10 +124,10 @@
             </div>
           </div>
 
-          <!-- Staggered Row 3: Centered Offset with Shared Household Pill -->
+          <!-- Staggered Row 3: Centered Offset with Savings Goal Artwork -->
           <div class="flex flex-col md:flex-row items-start md:items-center gap-gutter-xl md:mx-12">
-            <div class="shrink-0 w-24 h-24 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
-              <span class="material-symbols-outlined text-[36px]" aria-hidden="true">diversity_3</span>
+            <div class="w-full md:w-56 shrink-0 overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-low">
+              <img src="{{ asset('images/machinexas-money-goals.webp') }}" alt="A piggy bank and a jar of saved coins" class="h-36 w-full object-cover">
             </div>
             <div class="flex flex-col gap-gutter-xs flex-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Savings Goals</span>
@@ -295,17 +295,17 @@
           </div>
           <div class="grid gap-gutter-md md:grid-cols-3">
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
-              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">school</span>
+              <img src="{{ asset('images/budgeting-calendar.webp') }}" alt="" aria-hidden="true" class="h-14 w-14 object-contain">
               <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For students planning a month</h3>
               <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Enter the income and expenses you want to track, then set category budgets to see how your month is shaping up.</p>
             </article>
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
-              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">savings</span>
+              <img src="{{ asset('images/savings-target.webp') }}" alt="" aria-hidden="true" class="h-14 w-14 object-contain">
               <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For early careers and new goals</h3>
               <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Choose a savings target, record contributions as you make them, and review progress alongside your budget.</p>
             </article>
             <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
-              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">menu_book</span>
+              <img src="{{ asset('images/household-money.webp') }}" alt="" aria-hidden="true" class="h-14 w-14 object-contain">
               <h3 class="mt-3 font-title text-title-lg text-light-on-surface">For organizing household expenses</h3>
               <p class="mt-2 font-body text-body-sm leading-6 text-light-on-surface-variant">Keep manually entered expenses, category limits, and savings goals together in your personal workspace.</p>
             </article>
