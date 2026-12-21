@@ -19,7 +19,6 @@
       <div class="social-area">
         <h2 class="font-label text-label-sm text-light-on-surface">Follow Machinexas</h2>
         <div id="site-social-icons" class="mt-3" aria-label="Social media links"></div>
-        <p class="mt-2 font-body text-body-sm text-light-on-surface-variant">Social profiles are coming soon.</p>
       </div>
     </div>
     <div class="mt-9 border-t border-light-outline-variant pt-5">

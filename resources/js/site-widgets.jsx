@@ -6,18 +6,32 @@ import '../css/site-widgets.css';
 
 function SocialLinks() {
     const socialLinks = [
-        { name: 'YouTube', Icon: FaYoutube },
+        { name: 'YouTube', href: 'https://www.youtube.com/@Machinexas', Icon: FaYoutube },
         { name: 'LinkedIn', Icon: FaLinkedinIn },
-        { name: 'Medium', Icon: SiMedium },
-        { name: 'Facebook', Icon: FaFacebookF },
+        { name: 'Medium', href: 'https://medium.com/@Machinexas.net', Icon: SiMedium },
+        { name: 'Facebook', href: 'https://www.facebook.com/Machinexas/', Icon: FaFacebookF },
     ];
 
     return (
         <div className="social-icons">
-            {socialLinks.map(({ name, Icon }) => (
-                <span className="social-icon-placeholder" key={name} title={`${name} profile coming soon`} aria-label={`${name} profile coming soon`}>
-                    <Icon aria-hidden="true" />
-                </span>
+            {socialLinks.map(({ name, href, Icon }) => (
+                href ? (
+                    <a
+                        className="social-icon-link"
+                        key={name}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit Machinexas on ${name} (opens in a new tab)`}
+                        title={`Machinexas on ${name}`}
+                    >
+                        <Icon aria-hidden="true" />
+                    </a>
+                ) : (
+                    <span className="social-icon-placeholder" key={name} title={`${name} profile coming soon`} aria-label={`${name} profile coming soon`}>
+                        <Icon aria-hidden="true" />
+                    </span>
+                )
             ))}
         </div>
     );

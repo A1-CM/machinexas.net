@@ -24,7 +24,10 @@
 .hero-cta:active{transform:translateY(1px) scale(.975);box-shadow:0 3px 10px #2E454024}
 .hero-cta:focus-visible{outline:3px solid #408175;outline-offset:4px}
 .social-icons{display:flex;gap:10px}
-.social-icon-placeholder{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid #D3DAD7;border-radius:50%;background:#fff;color:#2E4540;font-size:15px}
+.social-icon-placeholder,.social-icon-link{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid #D3DAD7;border-radius:50%;background:#fff;color:#2E4540;font-size:15px}
+.social-icon-link{transition:color .18s ease,border-color .18s ease,background .18s ease}
+.social-icon-link:hover{border-color:#408175;background:#408175;color:#fff}
+.social-icon-link:focus-visible{outline:3px solid #408175;outline-offset:3px}
 .site-footer a:focus-visible,.site-footer button:focus-visible{outline:2px solid #2E4540;outline-offset:3px}
 .marketing-nav a:focus-visible,.marketing-nav-cta:focus-visible{outline:3px solid #408175;outline-offset:3px}
 
