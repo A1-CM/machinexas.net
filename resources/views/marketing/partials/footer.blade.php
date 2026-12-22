@@ -3,7 +3,7 @@
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <a href="{{ route('home') }}" class="flex items-center text-light-on-surface" aria-label="Machinexas home">
-          <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
+          <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="128" height="34">
         </a>
         <p class="mt-4 max-w-sm font-body text-body-sm leading-6 text-light-on-surface-variant">Practical budgeting tools and plainspoken financial education for everyday decisions.</p>
       </div>

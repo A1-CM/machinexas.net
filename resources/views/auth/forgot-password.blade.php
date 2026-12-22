@@ -2,7 +2,7 @@
 @section('title', 'Reset your password — Machinexas')
 @section('content')
 <main class="min-h-screen flex flex-col items-center justify-center px-page-margin py-section"><div class="w-full max-w-md flex flex-col gap-gutter-lg">
-  <div class="flex justify-center"><a href="{{ route('home') }}" class="inline-flex items-center text-light-on-surface" aria-label="Machinexas home"><img class="brand-logo brand-logo-auth" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas"></a></div>
+  <div class="flex justify-center"><a href="{{ route('home') }}" class="inline-flex items-center text-light-on-surface" aria-label="Machinexas home"><img class="brand-logo brand-logo-auth" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="150" height="40"></a></div>
   <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
     <header class="flex flex-col gap-gutter-xs text-center"><div class="mx-auto w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center mb-gutter-xs"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock_reset</span></div><h1 class="font-headline text-headline-md text-light-on-surface">Reset your password</h1><p class="font-body text-body-md text-light-on-surface-variant">Enter the email for your household account and we’ll send a reset link.</p></header>
     @if (session('status'))<p role="status" class="font-body text-body-sm text-light-secondary">{{ session('status') }}</p>@endif

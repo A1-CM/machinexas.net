@@ -5,7 +5,7 @@
   <div class="w-full max-w-md flex flex-col gap-gutter-lg">
     <div class="flex justify-center">
       <a href="{{ route('home') }}" class="inline-flex items-center text-light-on-surface" aria-label="Machinexas home">
-        <img class="brand-logo brand-logo-auth" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
+        <img class="brand-logo brand-logo-auth" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="150" height="40">
       </a>
     </div>
     <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">

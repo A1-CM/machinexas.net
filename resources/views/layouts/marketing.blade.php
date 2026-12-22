@@ -14,7 +14,7 @@
     <header class="site-header" data-site-header>
         <div class="container nav-row">
             <a class="brand" href="{{ route('home') }}" aria-label="Machinexas home">
-                <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas">
+                <img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="128" height="34">
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="{{ route('home') }}#features">What you can do</a>
@@ -34,7 +34,7 @@
         <div class="container">
             <div class="footer-row">
                 <div>
-                    <a class="brand" href="{{ route('home') }}" aria-label="Machinexas home"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas"></a>
+                    <a class="brand" href="{{ route('home') }}" aria-label="Machinexas home"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="128" height="34"></a>
                     <p class="footer-copy">Plainspoken financial education and practical budgeting tools for everyday life.</p>
                 </div>
                 <nav class="footer-links" aria-label="Footer navigation">

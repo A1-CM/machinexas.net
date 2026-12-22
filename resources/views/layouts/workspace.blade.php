@@ -12,7 +12,7 @@
 <body>
 <div class="app-shell">
     <aside class="app-sidebar">
-        <a class="brand" href="{{ route('dashboard') }}" aria-label="Machinexas dashboard"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas"></a>
+        <a class="brand" href="{{ route('dashboard') }}" aria-label="Machinexas dashboard"><img class="brand-logo" src="{{ asset('images/machinexas-logo.webp') }}" alt="Machinexas" width="128" height="34"></a>
         <nav class="app-nav" aria-label="Workspace">
             <a @class(['active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}"><span class="material-symbols-outlined text-[18px]">space_dashboard</span>Overview</a>
             <a @class(['active' => request()->routeIs('records.*')]) @if (request()->routeIs('records.*')) aria-current="page" @endif href="{{ route('records.index') }}"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Records</a>
