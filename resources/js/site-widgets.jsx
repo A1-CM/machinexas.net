@@ -7,7 +7,7 @@ import '../css/site-widgets.css';
 function SocialLinks() {
     const socialLinks = [
         { name: 'YouTube', href: 'https://www.youtube.com/@Machinexas', Icon: FaYoutube },
-        { name: 'LinkedIn', Icon: FaLinkedinIn },
+        { name: 'LinkedIn', href: 'https://www.linkedin.com/company/machinexas', Icon: FaLinkedinIn },
         { name: 'Medium', href: 'https://medium.com/@Machinexas.net', Icon: SiMedium },
         { name: 'Facebook', href: 'https://www.facebook.com/Machinexas/', Icon: FaFacebookF },
     ];
